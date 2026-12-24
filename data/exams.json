@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T23:53:21.436Z",
+  "generatedAt": "2026-12-24T23:56:47.109Z",
   "records": [
     {
       "id": "fd7ceb43ba376bf20805",
@@ -36,7 +36,7 @@
           "commit": "426bb7a0b6c8eb80eb01320ac781bbdc55702f61",
           "size": 20073,
           "access": {
-            "checkedAt": "2026-12-24T23:46:11.395Z",
+            "checkedAt": "2026-12-24T23:56:03.918Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -138,7 +138,7 @@
           "commit": "fc42a2d8e2561c801ef744aaa13cd2a9edb30c91",
           "size": 139020,
           "access": {
-            "checkedAt": "2026-12-24T23:46:11.396Z",
+            "checkedAt": "2026-12-24T23:56:03.918Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -308,7 +308,7 @@
           "commit": "c9ff6366281fde7646ac561dd21ca27c59248e9c",
           "size": 107008,
           "access": {
-            "checkedAt": "2026-12-24T23:46:12.620Z",
+            "checkedAt": "2026-12-24T23:56:04.562Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -364,7 +364,7 @@
           "commit": "c9ff6366281fde7646ac561dd21ca27c59248e9c",
           "size": 51200,
           "access": {
-            "checkedAt": "2026-12-24T23:46:19.939Z",
+            "checkedAt": "2026-12-24T23:56:11.673Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -420,7 +420,7 @@
           "commit": "c9ff6366281fde7646ac561dd21ca27c59248e9c",
           "size": 38994,
           "access": {
-            "checkedAt": "2026-12-24T23:46:26.502Z",
+            "checkedAt": "2026-12-24T23:56:17.736Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -476,7 +476,7 @@
           "commit": "c9ff6366281fde7646ac561dd21ca27c59248e9c",
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:36.069Z",
+            "checkedAt": "2026-12-24T23:56:25.195Z",
             "method": "scan_group",
             "status": "accessible",
             "contentVerified": false,
@@ -485,7 +485,7 @@
             "assetChecks": [
               {
                 "url": "https://raw.githubusercontent.com/lbxFDUICMNE/Learning_materials_FDU-ICMNE/c9ff6366281fde7646ac561dd21ca27c59248e9c/%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1/%E3%80%902023-2024%E3%80%91%E3%80%90%E6%9C%9F%E4%B8%AD%E3%80%91%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%8D%B73%20%E5%89%8D%E5%8D%8A%E9%83%A8%E5%88%86%E8%AF%95%E9%A2%98/1.jpg",
-                "checkedAt": "2026-12-24T23:46:33.284Z",
+                "checkedAt": "2026-12-24T23:56:22.627Z",
                 "status": "accessible",
                 "method": "GET-prefix",
                 "httpStatus": 206,
@@ -496,7 +496,7 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/lbxFDUICMNE/Learning_materials_FDU-ICMNE/c9ff6366281fde7646ac561dd21ca27c59248e9c/%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1/%E3%80%902023-2024%E3%80%91%E3%80%90%E6%9C%9F%E4%B8%AD%E3%80%91%E7%A8%8B%E5%BA%8F%E8%AE%BE%E8%AE%A1%E5%8D%B73%20%E5%89%8D%E5%8D%8A%E9%83%A8%E5%88%86%E8%AF%95%E9%A2%98/2.jpg",
-                "checkedAt": "2026-12-24T23:46:34.772Z",
+                "checkedAt": "2026-12-24T23:56:24.101Z",
                 "status": "accessible",
                 "method": "GET-prefix",
                 "httpStatus": 206,
@@ -577,7 +577,7 @@
           "commit": "c9ff6366281fde7646ac561dd21ca27c59248e9c",
           "size": 1506925,
           "access": {
-            "checkedAt": "2026-12-24T23:46:39.531Z",
+            "checkedAt": "2026-12-24T23:56:28.587Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -640,7 +640,7 @@
           "commit": "c9ff6366281fde7646ac561dd21ca27c59248e9c",
           "size": 232880,
           "access": {
-            "checkedAt": "2026-12-24T23:46:44.343Z",
+            "checkedAt": "2026-12-24T23:56:32.235Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -696,7 +696,7 @@
           "commit": "c9ff6366281fde7646ac561dd21ca27c59248e9c",
           "size": 29403,
           "access": {
-            "checkedAt": "2026-12-24T23:46:48.623Z",
+            "checkedAt": "2026-12-24T23:56:36.188Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -752,7 +752,7 @@
           "commit": "c9ff6366281fde7646ac561dd21ca27c59248e9c",
           "size": 60523,
           "access": {
-            "checkedAt": "2026-12-24T23:46:52.872Z",
+            "checkedAt": "2026-12-24T23:56:40.105Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -810,7 +810,7 @@
           "commit": "c9ff6366281fde7646ac561dd21ca27c59248e9c",
           "size": 888601,
           "access": {
-            "checkedAt": "2026-12-24T23:46:56.844Z",
+            "checkedAt": "2026-12-24T23:56:43.621Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -873,7 +873,7 @@
           "commit": "426bb7a0b6c8eb80eb01320ac781bbdc55702f61",
           "size": 1155964,
           "access": {
-            "checkedAt": "2026-12-24T23:46:18.588Z",
+            "checkedAt": "2026-12-24T23:56:10.484Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -931,7 +931,7 @@
           "commit": "426bb7a0b6c8eb80eb01320ac781bbdc55702f61",
           "size": 1509144,
           "access": {
-            "checkedAt": "2026-12-24T23:46:25.280Z",
+            "checkedAt": "2026-12-24T23:56:16.896Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -1164,7 +1164,7 @@
           "commit": "426bb7a0b6c8eb80eb01320ac781bbdc55702f61",
           "size": 396678,
           "access": {
-            "checkedAt": "2026-12-24T23:46:32.206Z",
+            "checkedAt": "2026-12-24T23:56:21.658Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -1281,7 +1281,7 @@
           "commit": "426bb7a0b6c8eb80eb01320ac781bbdc55702f61",
           "size": 206597,
           "access": {
-            "checkedAt": "2026-12-24T23:46:38.355Z",
+            "checkedAt": "2026-12-24T23:56:27.101Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -1351,7 +1351,7 @@
           "commit": "426bb7a0b6c8eb80eb01320ac781bbdc55702f61",
           "size": 7152195,
           "access": {
-            "checkedAt": "2026-12-24T23:46:42.954Z",
+            "checkedAt": "2026-12-24T23:56:31.127Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -1407,7 +1407,7 @@
           "commit": "426bb7a0b6c8eb80eb01320ac781bbdc55702f61",
           "size": 2420849,
           "access": {
-            "checkedAt": "2026-12-24T23:46:47.325Z",
+            "checkedAt": "2026-12-24T23:56:35.226Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -1523,7 +1523,7 @@
           "commit": "426bb7a0b6c8eb80eb01320ac781bbdc55702f61",
           "size": 116215,
           "access": {
-            "checkedAt": "2026-12-24T23:46:51.715Z",
+            "checkedAt": "2026-12-24T23:56:39.161Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -1639,7 +1639,7 @@
           "commit": "426bb7a0b6c8eb80eb01320ac781bbdc55702f61",
           "size": 115179,
           "access": {
-            "checkedAt": "2026-12-24T23:46:55.750Z",
+            "checkedAt": "2026-12-24T23:56:42.665Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -1975,7 +1975,7 @@
           "commit": "426bb7a0b6c8eb80eb01320ac781bbdc55702f61",
           "size": 93628,
           "access": {
-            "checkedAt": "2026-12-24T23:46:59.577Z",
+            "checkedAt": "2026-12-24T23:56:46.133Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -7950,7 +7950,7 @@
           "commit": "e0fd270e0a42fdb7b9302b55207214f342c26338",
           "size": 107100,
           "access": {
-            "checkedAt": "2026-12-24T23:46:13.256Z",
+            "checkedAt": "2026-12-24T23:56:04.991Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -7996,7 +7996,7 @@
           "commit": "e0fd270e0a42fdb7b9302b55207214f342c26338",
           "size": 9457,
           "access": {
-            "checkedAt": "2026-12-24T23:46:20.846Z",
+            "checkedAt": "2026-12-24T23:56:12.208Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -8047,7 +8047,7 @@
           "commit": "fc42a2d8e2561c801ef744aaa13cd2a9edb30c91",
           "size": 1975,
           "access": {
-            "checkedAt": "2026-12-24T23:46:19.893Z",
+            "checkedAt": "2026-12-24T23:56:11.166Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -8496,7 +8496,7 @@
           "commit": "fc42a2d8e2561c801ef744aaa13cd2a9edb30c91",
           "size": 75789,
           "access": {
-            "checkedAt": "2026-12-24T23:46:25.674Z",
+            "checkedAt": "2026-12-24T23:56:17.464Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -9233,7 +9233,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:21.451Z",
+            "checkedAt": "2026-12-24T23:56:12.700Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -9289,14 +9289,10 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:13.599Z",
-            "status": "accessible",
+            "checkedAt": "2026-12-24T23:56:05.486Z",
+            "status": "error",
             "method": "GET-prefix",
-            "httpStatus": 206,
-            "contentType": "application/pdf",
-            "finalUrl": "https://gdds.jpkc.fudan.edu.cn/_upload/article/files/16/ce/13ec55e448588c5f101f4aa51ff7/14239967-dfa4-4a06-8d1b-9969c6c04d4f.pdf",
-            "evidence": "file_signature",
-            "contentVerified": false
+            "error": "Network request failed: fetch failed"
           }
         }
       ]
@@ -9350,7 +9346,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:44.970Z",
+            "checkedAt": "2026-12-24T23:56:33.101Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 200,
@@ -9411,7 +9407,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:53.944Z",
+            "checkedAt": "2026-12-24T23:56:41.193Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 200,
@@ -9472,7 +9468,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:49.278Z",
+            "checkedAt": "2026-12-24T23:56:37.096Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 200,
@@ -9533,7 +9529,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:13.874Z",
+            "checkedAt": "2026-12-24T23:56:05.997Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 200,
@@ -9594,7 +9590,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:21.907Z",
+            "checkedAt": "2026-12-24T23:56:13.157Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 200,
@@ -9655,7 +9651,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:34.516Z",
+            "checkedAt": "2026-12-24T23:56:23.616Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 200,
@@ -9716,7 +9712,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:40.332Z",
+            "checkedAt": "2026-12-24T23:56:29.115Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 200,
@@ -9777,7 +9773,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:27.345Z",
+            "checkedAt": "2026-12-24T23:56:18.462Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 200,
@@ -9838,7 +9834,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:14.144Z",
+            "checkedAt": "2026-12-24T23:56:06.481Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 200,
@@ -9894,7 +9890,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:22.006Z",
+            "checkedAt": "2026-12-24T23:56:14.144Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 200,
@@ -10936,7 +10932,7 @@
           "commit": "5a1c1c35d26f5f6804c3e09bd5ea110857a481f2",
           "size": 2649527,
           "access": {
-            "checkedAt": "2026-12-24T23:46:49.899Z",
+            "checkedAt": "2026-12-24T23:56:37.628Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -11006,7 +11002,7 @@
           "commit": "5a1c1c35d26f5f6804c3e09bd5ea110857a481f2",
           "size": 4244535,
           "access": {
-            "checkedAt": "2026-12-24T23:46:14.445Z",
+            "checkedAt": "2026-12-24T23:56:07.602Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -11127,7 +11123,7 @@
           "commit": "5a1c1c35d26f5f6804c3e09bd5ea110857a481f2",
           "size": 3496996,
           "access": {
-            "checkedAt": "2026-12-24T23:46:22.379Z",
+            "checkedAt": "2026-12-24T23:56:14.687Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -11229,7 +11225,7 @@
           "commit": "5a1c1c35d26f5f6804c3e09bd5ea110857a481f2",
           "size": 118748,
           "access": {
-            "checkedAt": "2026-12-24T23:46:29.314Z",
+            "checkedAt": "2026-12-24T23:56:19.686Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -11350,7 +11346,7 @@
           "commit": "5a1c1c35d26f5f6804c3e09bd5ea110857a481f2",
           "size": 385012,
           "access": {
-            "checkedAt": "2026-12-24T23:46:36.069Z",
+            "checkedAt": "2026-12-24T23:56:25.195Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -11401,7 +11397,7 @@
           "commit": "5a1c1c35d26f5f6804c3e09bd5ea110857a481f2",
           "size": 215487,
           "access": {
-            "checkedAt": "2026-12-24T23:46:41.247Z",
+            "checkedAt": "2026-12-24T23:56:29.610Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -11522,7 +11518,7 @@
           "commit": "5a1c1c35d26f5f6804c3e09bd5ea110857a481f2",
           "size": 2206989,
           "access": {
-            "checkedAt": "2026-12-24T23:46:45.430Z",
+            "checkedAt": "2026-12-24T23:56:33.628Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -12551,7 +12547,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:29.028Z",
+            "checkedAt": "2026-12-24T23:56:18.964Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 200,
@@ -12602,7 +12598,7 @@
           "commit": "78cbef4e26d3826d13d43870490ad74ae60d282e",
           "size": 143573,
           "access": {
-            "checkedAt": "2026-12-24T23:46:23.655Z",
+            "checkedAt": "2026-12-24T23:56:15.336Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -12653,7 +12649,7 @@
           "commit": "fc42a2d8e2561c801ef744aaa13cd2a9edb30c91",
           "size": 1053500,
           "access": {
-            "checkedAt": "2026-12-24T23:46:32.514Z",
+            "checkedAt": "2026-12-24T23:56:22.081Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -12704,7 +12700,7 @@
           "commit": "fc42a2d8e2561c801ef744aaa13cd2a9edb30c91",
           "size": 19438,
           "access": {
-            "checkedAt": "2026-12-24T23:46:38.569Z",
+            "checkedAt": "2026-12-24T23:56:28.092Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -12755,7 +12751,7 @@
           "commit": "78cbef4e26d3826d13d43870490ad74ae60d282e",
           "size": 479792,
           "access": {
-            "checkedAt": "2026-12-24T23:46:29.835Z",
+            "checkedAt": "2026-12-24T23:56:19.954Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -12806,7 +12802,7 @@
           "commit": "fc42a2d8e2561c801ef744aaa13cd2a9edb30c91",
           "size": 14632,
           "access": {
-            "checkedAt": "2026-12-24T23:46:43.365Z",
+            "checkedAt": "2026-12-24T23:56:31.639Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -12857,7 +12853,7 @@
           "commit": "fc42a2d8e2561c801ef744aaa13cd2a9edb30c91",
           "size": 25231,
           "access": {
-            "checkedAt": "2026-12-24T23:46:48.053Z",
+            "checkedAt": "2026-12-24T23:56:35.735Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -12908,7 +12904,7 @@
           "commit": "fc42a2d8e2561c801ef744aaa13cd2a9edb30c91",
           "size": 1010198,
           "access": {
-            "checkedAt": "2026-12-24T23:46:52.594Z",
+            "checkedAt": "2026-12-24T23:56:39.644Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -12959,7 +12955,7 @@
           "commit": "fc42a2d8e2561c801ef744aaa13cd2a9edb30c91",
           "size": 1391905,
           "access": {
-            "checkedAt": "2026-12-24T23:46:56.260Z",
+            "checkedAt": "2026-12-24T23:56:43.434Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -13265,7 +13261,7 @@
           "commit": "78cbef4e26d3826d13d43870490ad74ae60d282e",
           "size": 280895,
           "access": {
-            "checkedAt": "2026-12-24T23:46:36.283Z",
+            "checkedAt": "2026-12-24T23:56:25.199Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -13386,7 +13382,7 @@
           "commit": "78cbef4e26d3826d13d43870490ad74ae60d282e",
           "size": 423379,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.426Z",
+            "checkedAt": "2026-12-24T23:56:08.106Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -14386,7 +14382,7 @@
           "commit": null,
           "size": 47201,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.994Z",
+            "checkedAt": "2026-12-24T23:56:08.181Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -14450,7 +14446,7 @@
           "commit": null,
           "size": 403912,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.994Z",
+            "checkedAt": "2026-12-24T23:56:08.181Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -14514,7 +14510,7 @@
           "commit": null,
           "size": 48503,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.994Z",
+            "checkedAt": "2026-12-24T23:56:08.181Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -14690,7 +14686,7 @@
           "commit": null,
           "size": 382541,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.994Z",
+            "checkedAt": "2026-12-24T23:56:08.181Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -14773,7 +14769,7 @@
           "commit": null,
           "size": 805509,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.994Z",
+            "checkedAt": "2026-12-24T23:56:08.181Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -14934,7 +14930,7 @@
           "commit": null,
           "size": 653865,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.994Z",
+            "checkedAt": "2026-12-24T23:56:08.181Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -14993,7 +14989,7 @@
           "commit": null,
           "size": 320091,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.994Z",
+            "checkedAt": "2026-12-24T23:56:08.181Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -15071,7 +15067,7 @@
           "commit": null,
           "size": 160768,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.994Z",
+            "checkedAt": "2026-12-24T23:56:08.181Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -15135,7 +15131,7 @@
           "commit": null,
           "size": 432918,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.994Z",
+            "checkedAt": "2026-12-24T23:56:08.181Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -15199,7 +15195,7 @@
           "commit": null,
           "size": 295757,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.994Z",
+            "checkedAt": "2026-12-24T23:56:08.181Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -15263,7 +15259,7 @@
           "commit": null,
           "size": 336680,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.994Z",
+            "checkedAt": "2026-12-24T23:56:08.181Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -15327,7 +15323,7 @@
           "commit": null,
           "size": 304958,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.994Z",
+            "checkedAt": "2026-12-24T23:56:08.181Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -15386,7 +15382,7 @@
           "commit": null,
           "size": 33792,
           "access": {
-            "checkedAt": "2026-12-24T23:46:15.994Z",
+            "checkedAt": "2026-12-24T23:56:08.181Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -15670,7 +15666,7 @@
           "commit": "e0fd270e0a42fdb7b9302b55207214f342c26338",
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:29.834Z",
+            "checkedAt": "2026-12-24T23:56:20.179Z",
             "method": "scan_group",
             "status": "accessible",
             "contentVerified": false,
@@ -15679,7 +15675,7 @@
             "assetChecks": [
               {
                 "url": "https://raw.githubusercontent.com/openFudan/fudan-coursera/e0fd270e0a42fdb7b9302b55207214f342c26338/3.%E4%B8%93%E4%B8%9A%E6%95%99%E8%82%B2/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6%E4%B8%8E%E6%8A%80%E6%9C%AF/%E4%B8%93%E4%B8%9A%E5%BF%85%E4%BF%AE/%E9%9B%86%E5%90%88%E4%B8%8E%E5%9B%BE%E8%AE%BA/%E9%9B%86%E5%90%88%E4%B8%8E%E5%9B%BE%E8%AE%BA%E6%A0%B7%E5%8D%B7/11/IMG_2015010514583602.jpg",
-                "checkedAt": "2026-12-24T23:46:26.839Z",
+                "checkedAt": "2026-12-24T23:56:18.036Z",
                 "status": "accessible",
                 "method": "GET-prefix",
                 "httpStatus": 206,
@@ -15690,7 +15686,7 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/openFudan/fudan-coursera/e0fd270e0a42fdb7b9302b55207214f342c26338/3.%E4%B8%93%E4%B8%9A%E6%95%99%E8%82%B2/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6%E4%B8%8E%E6%8A%80%E6%9C%AF/%E4%B8%93%E4%B8%9A%E5%BF%85%E4%BF%AE/%E9%9B%86%E5%90%88%E4%B8%8E%E5%9B%BE%E8%AE%BA/%E9%9B%86%E5%90%88%E4%B8%8E%E5%9B%BE%E8%AE%BA%E6%A0%B7%E5%8D%B7/11/IMG_2015010514583603.jpg",
-                "checkedAt": "2026-12-24T23:46:28.518Z",
+                "checkedAt": "2026-12-24T23:56:19.532Z",
                 "status": "accessible",
                 "method": "GET-prefix",
                 "httpStatus": 206,
@@ -15754,7 +15750,7 @@
           "commit": "e0fd270e0a42fdb7b9302b55207214f342c26338",
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:36.961Z",
+            "checkedAt": "2026-12-24T23:56:25.657Z",
             "method": "scan_group",
             "status": "accessible",
             "contentVerified": false,
@@ -15763,7 +15759,7 @@
             "assetChecks": [
               {
                 "url": "https://raw.githubusercontent.com/openFudan/fudan-coursera/e0fd270e0a42fdb7b9302b55207214f342c26338/3.%E4%B8%93%E4%B8%9A%E6%95%99%E8%82%B2/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6%E4%B8%8E%E6%8A%80%E6%9C%AF/%E4%B8%93%E4%B8%9A%E5%BF%85%E4%BF%AE/%E9%9B%86%E5%90%88%E4%B8%8E%E5%9B%BE%E8%AE%BA/%E9%9B%86%E5%90%88%E4%B8%8E%E5%9B%BE%E8%AE%BA%E6%A0%B7%E5%8D%B7/10/IMG_2015010514583600.jpg",
-                "checkedAt": "2026-12-24T23:46:33.805Z",
+                "checkedAt": "2026-12-24T23:56:23.119Z",
                 "status": "accessible",
                 "method": "GET-prefix",
                 "httpStatus": 206,
@@ -15774,7 +15770,7 @@
               },
               {
                 "url": "https://raw.githubusercontent.com/openFudan/fudan-coursera/e0fd270e0a42fdb7b9302b55207214f342c26338/3.%E4%B8%93%E4%B8%9A%E6%95%99%E8%82%B2/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A7%91%E5%AD%A6%E4%B8%8E%E6%8A%80%E6%9C%AF/%E4%B8%93%E4%B8%9A%E5%BF%85%E4%BF%AE/%E9%9B%86%E5%90%88%E4%B8%8E%E5%9B%BE%E8%AE%BA/%E9%9B%86%E5%90%88%E4%B8%8E%E5%9B%BE%E8%AE%BA%E6%A0%B7%E5%8D%B7/10/IMG_2015010514583601.jpg",
-                "checkedAt": "2026-12-24T23:46:35.596Z",
+                "checkedAt": "2026-12-24T23:56:24.607Z",
                 "status": "accessible",
                 "method": "GET-prefix",
                 "httpStatus": 206,
@@ -15940,7 +15936,7 @@
           "commit": "e0fd270e0a42fdb7b9302b55207214f342c26338",
           "size": 11308,
           "access": {
-            "checkedAt": "2026-12-24T23:46:40.069Z",
+            "checkedAt": "2026-12-24T23:56:29.107Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -15991,7 +15987,7 @@
           "commit": "e0fd270e0a42fdb7b9302b55207214f342c26338",
           "size": 32796,
           "access": {
-            "checkedAt": "2026-12-24T23:46:44.366Z",
+            "checkedAt": "2026-12-24T23:56:32.611Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -16042,7 +16038,7 @@
           "commit": "e0fd270e0a42fdb7b9302b55207214f342c26338",
           "size": 35444,
           "access": {
-            "checkedAt": "2026-12-24T23:46:49.060Z",
+            "checkedAt": "2026-12-24T23:56:36.609Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -16093,7 +16089,7 @@
           "commit": "e0fd270e0a42fdb7b9302b55207214f342c26338",
           "size": 394598,
           "access": {
-            "checkedAt": "2026-12-24T23:46:53.346Z",
+            "checkedAt": "2026-12-24T23:56:40.661Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -16144,7 +16140,7 @@
           "commit": "e0fd270e0a42fdb7b9302b55207214f342c26338",
           "size": 1821451,
           "access": {
-            "checkedAt": "2026-12-24T23:46:57.291Z",
+            "checkedAt": "2026-12-24T23:56:44.144Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -16264,7 +16260,7 @@
           "commit": "60dfe94a50a0e3c5d87fa3788e05da16a5734a6f",
           "size": 45074,
           "access": {
-            "checkedAt": "2026-12-24T23:46:11.396Z",
+            "checkedAt": "2026-12-24T23:56:03.918Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -16398,7 +16394,7 @@
           "commit": "60dfe94a50a0e3c5d87fa3788e05da16a5734a6f",
           "size": 41749,
           "access": {
-            "checkedAt": "2026-12-24T23:46:18.758Z",
+            "checkedAt": "2026-12-24T23:56:10.664Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -16463,7 +16459,7 @@
           "commit": "60dfe94a50a0e3c5d87fa3788e05da16a5734a6f",
           "size": 801862,
           "access": {
-            "checkedAt": "2026-12-24T23:46:25.379Z",
+            "checkedAt": "2026-12-24T23:56:16.974Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -18594,7 +18590,7 @@
           "commit": "60dfe94a50a0e3c5d87fa3788e05da16a5734a6f",
           "size": 104129,
           "access": {
-            "checkedAt": "2026-12-24T23:46:32.324Z",
+            "checkedAt": "2026-12-24T23:56:21.867Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -18645,7 +18641,7 @@
           "commit": "60dfe94a50a0e3c5d87fa3788e05da16a5734a6f",
           "size": 171520,
           "access": {
-            "checkedAt": "2026-12-24T23:46:38.489Z",
+            "checkedAt": "2026-12-24T23:56:27.587Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -18701,7 +18697,7 @@
           "commit": "60dfe94a50a0e3c5d87fa3788e05da16a5734a6f",
           "size": 27604,
           "access": {
-            "checkedAt": "2026-12-24T23:46:43.207Z",
+            "checkedAt": "2026-12-24T23:56:31.401Z",
             "status": "error",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -19279,7 +19275,7 @@
           "commit": "f4a94dc22ef4ce589312789af4b5fc88ed1820fd",
           "size": 846757,
           "access": {
-            "checkedAt": "2026-12-24T23:46:16.101Z",
+            "checkedAt": "2026-12-24T23:56:08.725Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -19335,7 +19331,7 @@
           "commit": "f4a94dc22ef4ce589312789af4b5fc88ed1820fd",
           "size": 1614695,
           "access": {
-            "checkedAt": "2026-12-24T23:46:23.768Z",
+            "checkedAt": "2026-12-24T23:56:15.524Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -19391,7 +19387,7 @@
           "commit": "f4a94dc22ef4ce589312789af4b5fc88ed1820fd",
           "size": 1780091,
           "access": {
-            "checkedAt": "2026-12-24T23:46:30.703Z",
+            "checkedAt": "2026-12-24T23:56:20.179Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -19447,7 +19443,7 @@
           "commit": "f4a94dc22ef4ce589312789af4b5fc88ed1820fd",
           "size": 3791065,
           "access": {
-            "checkedAt": "2026-12-24T23:46:36.961Z",
+            "checkedAt": "2026-12-24T23:56:25.657Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -19498,7 +19494,7 @@
           "commit": "f4a94dc22ef4ce589312789af4b5fc88ed1820fd",
           "size": 4997235,
           "access": {
-            "checkedAt": "2026-12-24T23:46:41.351Z",
+            "checkedAt": "2026-12-24T23:56:30.115Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -19549,7 +19545,7 @@
           "commit": null,
           "size": 258809,
           "access": {
-            "checkedAt": "2026-12-24T23:46:16.598Z",
+            "checkedAt": "2026-12-24T23:56:09.174Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -19637,7 +19633,7 @@
           "commit": null,
           "size": 456366,
           "access": {
-            "checkedAt": "2026-12-24T23:46:16.598Z",
+            "checkedAt": "2026-12-24T23:56:09.174Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -19766,7 +19762,7 @@
           "commit": "5f5aa1ee4d303390f490974a4b717d65e403933a",
           "size": 234162,
           "access": {
-            "checkedAt": "2026-12-24T23:46:30.878Z",
+            "checkedAt": "2026-12-24T23:56:20.602Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -19780,12 +19776,12 @@
           "sourceId": "ds-zip",
           "pageUrl": "https://github.com/victkk/FDU-Sharing/blob/master/public/resources/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E7%9C%9F%E9%A2%98%281%29.zip",
           "fileUrl": null,
-          "path": "数据结构真题/2008级《数据结构》期末试题（A卷）答案及评分标准.pdf",
+          "path": "数据结构真题/2008数据结构期末解析.pdf",
           "blobSha": "9650f93f12e0670b80a09cad378ea5a675b818d7",
           "commit": null,
           "size": 234162,
           "access": {
-            "checkedAt": "2026-12-24T23:46:16.598Z",
+            "checkedAt": "2026-12-24T23:56:09.174Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -19795,7 +19791,7 @@
             "contentVerified": false
           },
           "archiveUrl": "https://raw.githubusercontent.com/victkk/FDU-Sharing/master/public/resources/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E7%9C%9F%E9%A2%98(1).zip",
-          "archiveEntry": "数据结构真题/2008级《数据结构》期末试题（A卷）答案及评分标准.pdf",
+          "archiveEntry": "数据结构真题/2008数据结构期末解析.pdf",
           "contentSha256": "ec38e84c24582ff79aba3a0b2cb01c3412e29fad093b47dfb0dd25704448d746",
           "archiveStatus": {
             "status": "read",
@@ -19807,12 +19803,12 @@
           "sourceId": "ds-zip",
           "pageUrl": "https://github.com/victkk/FDU-Sharing/blob/master/public/resources/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E7%9C%9F%E9%A2%98%281%29.zip",
           "fileUrl": null,
-          "path": "数据结构真题/2008数据结构期末解析.pdf",
+          "path": "数据结构真题/2008级《数据结构》期末试题（A卷）答案及评分标准.pdf",
           "blobSha": "9650f93f12e0670b80a09cad378ea5a675b818d7",
           "commit": null,
           "size": 234162,
           "access": {
-            "checkedAt": "2026-12-24T23:46:16.598Z",
+            "checkedAt": "2026-12-24T23:56:09.174Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -19822,7 +19818,7 @@
             "contentVerified": false
           },
           "archiveUrl": "https://raw.githubusercontent.com/victkk/FDU-Sharing/master/public/resources/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E7%9C%9F%E9%A2%98(1).zip",
-          "archiveEntry": "数据结构真题/2008数据结构期末解析.pdf",
+          "archiveEntry": "数据结构真题/2008级《数据结构》期末试题（A卷）答案及评分标准.pdf",
           "contentSha256": "ec38e84c24582ff79aba3a0b2cb01c3412e29fad093b47dfb0dd25704448d746",
           "archiveStatus": {
             "status": "read",
@@ -19979,7 +19975,7 @@
           "commit": "5f5aa1ee4d303390f490974a4b717d65e403933a",
           "size": 239640,
           "access": {
-            "checkedAt": "2026-12-24T23:46:37.252Z",
+            "checkedAt": "2026-12-24T23:56:26.121Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -19998,7 +19994,7 @@
           "commit": "5f5aa1ee4d303390f490974a4b717d65e403933a",
           "size": 239640,
           "access": {
-            "checkedAt": "2026-12-24T23:46:42.111Z",
+            "checkedAt": "2026-12-24T23:56:30.625Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -20017,7 +20013,7 @@
           "commit": null,
           "size": 239640,
           "access": {
-            "checkedAt": "2026-12-24T23:46:16.598Z",
+            "checkedAt": "2026-12-24T23:56:09.174Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -20109,7 +20105,7 @@
           "commit": "f4a94dc22ef4ce589312789af4b5fc88ed1820fd",
           "size": 2360010,
           "access": {
-            "checkedAt": "2026-12-24T23:46:45.905Z",
+            "checkedAt": "2026-12-24T23:56:34.099Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -20181,7 +20177,7 @@
           "commit": null,
           "size": 1602939,
           "access": {
-            "checkedAt": "2026-12-24T23:46:16.598Z",
+            "checkedAt": "2026-12-24T23:56:09.174Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -20311,7 +20307,7 @@
           "commit": "f4a94dc22ef4ce589312789af4b5fc88ed1820fd",
           "size": 6717271,
           "access": {
-            "checkedAt": "2026-12-24T23:46:50.362Z",
+            "checkedAt": "2026-12-24T23:56:38.120Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -20357,7 +20353,7 @@
           "commit": "f4a94dc22ef4ce589312789af4b5fc88ed1820fd",
           "size": 12040448,
           "access": {
-            "checkedAt": "2026-12-24T23:46:54.169Z",
+            "checkedAt": "2026-12-24T23:56:41.621Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -20403,7 +20399,7 @@
           "commit": "f4a94dc22ef4ce589312789af4b5fc88ed1820fd",
           "size": 1141341,
           "access": {
-            "checkedAt": "2026-12-24T23:46:58.043Z",
+            "checkedAt": "2026-12-24T23:56:44.671Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -20486,7 +20482,7 @@
           "commit": null,
           "size": 261326,
           "access": {
-            "checkedAt": "2026-12-24T23:46:16.598Z",
+            "checkedAt": "2026-12-24T23:56:09.174Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -20615,7 +20611,7 @@
           "commit": null,
           "size": 282407,
           "access": {
-            "checkedAt": "2026-12-24T23:46:16.598Z",
+            "checkedAt": "2026-12-24T23:56:09.174Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -20744,7 +20740,7 @@
           "commit": null,
           "size": 289032,
           "access": {
-            "checkedAt": "2026-12-24T23:46:16.598Z",
+            "checkedAt": "2026-12-24T23:56:09.174Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -20841,7 +20837,7 @@
           "commit": "5f5aa1ee4d303390f490974a4b717d65e403933a",
           "size": 6325382,
           "access": {
-            "checkedAt": "2026-12-24T23:46:46.824Z",
+            "checkedAt": "2026-12-24T23:56:34.625Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -20892,7 +20888,7 @@
           "commit": "5f5aa1ee4d303390f490974a4b717d65e403933a",
           "size": 4508606,
           "access": {
-            "checkedAt": "2026-12-24T23:46:51.138Z",
+            "checkedAt": "2026-12-24T23:56:38.566Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -20975,7 +20971,7 @@
           "commit": "5f5aa1ee4d303390f490974a4b717d65e403933a",
           "size": 295518,
           "access": {
-            "checkedAt": "2026-12-24T23:46:54.982Z",
+            "checkedAt": "2026-12-24T23:56:42.109Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -21077,7 +21073,7 @@
           "commit": "5f5aa1ee4d303390f490974a4b717d65e403933a",
           "size": 260931,
           "access": {
-            "checkedAt": "2026-12-24T23:46:58.400Z",
+            "checkedAt": "2026-12-24T23:56:45.193Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -21115,7 +21111,7 @@
           "commit": "5f5aa1ee4d303390f490974a4b717d65e403933a",
           "size": 260931,
           "access": {
-            "checkedAt": "2026-12-24T23:46:17.329Z",
+            "checkedAt": "2026-12-24T23:56:09.701Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -21134,7 +21130,7 @@
           "commit": null,
           "size": 260931,
           "access": {
-            "checkedAt": "2026-12-24T23:46:16.598Z",
+            "checkedAt": "2026-12-24T23:56:09.174Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -21226,7 +21222,7 @@
           "commit": "5f5aa1ee4d303390f490974a4b717d65e403933a",
           "size": 481,
           "access": {
-            "checkedAt": "2026-12-24T23:46:23.848Z",
+            "checkedAt": "2026-12-24T23:56:15.931Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -21515,12 +21511,12 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:17.677Z",
+            "checkedAt": "2026-12-24T23:56:09.744Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
             "contentType": "application/pdf",
-            "finalUrl": "https://objects.githubusercontent.com/github-production-repository-file-5c1aeb/1106627492/27567500?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20261224%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261224T234620Z&X-Amz-Expires=300&X-Amz-Signature=f4031c56f35ef5f5292994c3c7e3da60d9c4f2f85cad16740e8a5ed769daf2ce&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3Bfilename%3D2026.pdf&response-content-type=application%2Fpdf",
+            "finalUrl": "https://objects.githubusercontent.com/github-production-repository-file-5c1aeb/1106627492/27567500?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20261224%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261224T235610Z&X-Amz-Expires=300&X-Amz-Signature=e075bfeaf8aaf4b4195c33d56967252f537918c9f23b714987bd28bbe20ee2bb&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3Bfilename%3D2026.pdf&response-content-type=application%2Fpdf",
             "evidence": "file_signature",
             "contentVerified": false
           }
@@ -24086,7 +24082,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:42.380Z",
+            "checkedAt": "2026-12-24T23:56:30.633Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -24132,7 +24128,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:46.986Z",
+            "checkedAt": "2026-12-24T23:56:34.707Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -24178,7 +24174,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:51.145Z",
+            "checkedAt": "2026-12-24T23:56:38.641Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -24224,7 +24220,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:55.714Z",
+            "checkedAt": "2026-12-24T23:56:42.657Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -24270,7 +24266,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:59.041Z",
+            "checkedAt": "2026-12-24T23:56:45.716Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -24454,14 +24450,10 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:18.204Z",
-            "status": "accessible",
+            "checkedAt": "2026-12-24T23:56:10.139Z",
+            "status": "error",
             "method": "GET-prefix",
-            "httpStatus": 206,
-            "contentType": "application/pdf",
-            "finalUrl": "https://math.fudan.edu.cn/_upload/article/files/0f/f3/cda43185463dafecf398297081b1/420cf29a-2e78-4f4c-a937-2f4936af8046.pdf",
-            "evidence": "file_signature",
-            "contentVerified": false
+            "error": "Network request failed: fetch failed"
           }
         }
       ]
@@ -24500,7 +24492,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:24.706Z",
+            "checkedAt": "2026-12-24T23:56:16.455Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -24546,7 +24538,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:31.637Z",
+            "checkedAt": "2026-12-24T23:56:21.088Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -24592,7 +24584,7 @@
           "commit": null,
           "size": null,
           "access": {
-            "checkedAt": "2026-12-24T23:46:37.802Z",
+            "checkedAt": "2026-12-24T23:56:26.589Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -25158,7 +25150,7 @@
           "commit": "60dfe94a50a0e3c5d87fa3788e05da16a5734a6f",
           "size": 269378,
           "access": {
-            "checkedAt": "2026-12-24T23:46:47.537Z",
+            "checkedAt": "2026-12-24T23:56:35.483Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -25209,7 +25201,7 @@
           "commit": "60dfe94a50a0e3c5d87fa3788e05da16a5734a6f",
           "size": 351334,
           "access": {
-            "checkedAt": "2026-12-24T23:46:51.901Z",
+            "checkedAt": "2026-12-24T23:56:39.392Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -25260,7 +25252,7 @@
           "commit": "60dfe94a50a0e3c5d87fa3788e05da16a5734a6f",
           "size": 41423,
           "access": {
-            "checkedAt": "2026-12-24T23:46:55.877Z",
+            "checkedAt": "2026-12-24T23:56:43.146Z",
             "status": "accessible",
             "method": "GET-prefix",
             "httpStatus": 206,
@@ -33281,12 +33273,10 @@
       "label": "garyagasa 数据结构 2025 秋",
       "url": "https://github.com/garyagasa/DataStructure_2025Fall",
       "kind": "github",
-      "status": "cached",
+      "status": "ok",
       "count": 21,
-      "checkedAt": "2026-12-24T23:45:42.649Z",
-      "lastSuccessAt": "2026-12-24T23:45:42.649Z",
-      "rebuiltAt": "2026-12-24T23:53:21.107Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:55:56.683Z",
+      "lastSuccessAt": "2026-12-24T23:55:56.683Z",
       "stats": {
         "repo": "garyagasa/DataStructure_2025Fall",
         "requestedRepo": "garyagasa/DataStructure_2025Fall",
@@ -33307,12 +33297,10 @@
       "label": "Awesome Fudan 来源导航",
       "url": "https://github.com/jeekzhang/Awesome-Fudan",
       "kind": "discovery",
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "checkedAt": "2026-12-24T23:45:34.317Z",
-      "lastSuccessAt": "2026-12-24T23:45:34.317Z",
-      "rebuiltAt": "2026-12-24T23:53:21.344Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:56:03.035Z",
+      "lastSuccessAt": "2026-12-24T23:56:03.035Z",
       "stats": {
         "repo": "jeekzhang/Awesome-Fudan",
         "requestedRepo": "jeekzhang/Awesome-Fudan",
@@ -33333,12 +33321,10 @@
       "label": "FDU Calculus A II",
       "url": "https://github.com/hecfhb/fdu-course-advanced-mathematics-a-ii-26spring",
       "kind": "github",
-      "status": "cached",
+      "status": "ok",
       "count": 7,
-      "checkedAt": "2026-12-24T23:45:16.370Z",
-      "lastSuccessAt": "2026-12-24T23:45:16.370Z",
-      "rebuiltAt": "2026-12-24T23:53:21.108Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:55:57.229Z",
+      "lastSuccessAt": "2026-12-24T23:55:57.229Z",
       "stats": {
         "repo": "hecfhb/fdu-course-advanced-mathematics-a-ii-26spring",
         "requestedRepo": "hecfhb/fdu-course-advanced-mathematics-a-ii-26spring",
@@ -33359,12 +33345,10 @@
       "label": "FDU CS Class Materials",
       "url": "https://github.com/PrincipleZheng/FDU-CS-ClassMaterials",
       "kind": "github",
-      "status": "cached",
+      "status": "ok",
       "count": 19,
-      "checkedAt": "2026-12-24T23:45:12.220Z",
-      "lastSuccessAt": "2026-12-24T23:45:12.220Z",
-      "rebuiltAt": "2026-12-24T23:53:21.095Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:55:53.401Z",
+      "lastSuccessAt": "2026-12-24T23:55:53.401Z",
       "stats": {
         "repo": "PrincipleZheng/FDU-CS-ClassMaterials",
         "requestedRepo": "PrincipleZheng/FDU-CS-ClassMaterials",
@@ -33385,12 +33369,10 @@
       "label": "FDU Data Structure H",
       "url": "https://github.com/wgyhm/FDU-DataStructureH",
       "kind": "github",
-      "status": "cached",
+      "status": "ok",
       "count": 7,
-      "checkedAt": "2026-12-24T23:45:20.311Z",
-      "lastSuccessAt": "2026-12-24T23:45:20.311Z",
-      "rebuiltAt": "2026-12-24T23:53:21.097Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:55:53.894Z",
+      "lastSuccessAt": "2026-12-24T23:55:53.894Z",
       "stats": {
         "repo": "wgyhm/FDU-DataStructureH",
         "requestedRepo": "wgyhm/FDU-DataStructureH",
@@ -33411,12 +33393,10 @@
       "label": "数据结构真题 ZIP",
       "url": "https://raw.githubusercontent.com/victkk/FDU-Sharing/master/public/resources/数据结构/数据结构真题(1).zip",
       "kind": "archive",
-      "status": "cached",
+      "status": "ok",
       "count": 9,
-      "checkedAt": "2026-12-24T23:45:22.335Z",
-      "lastSuccessAt": "2026-12-24T23:45:22.335Z",
-      "rebuiltAt": "2026-12-24T23:53:21.263Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:55:59.072Z",
+      "lastSuccessAt": "2026-12-24T23:55:59.072Z",
       "stats": {
         "bytesDownloaded": 3893240,
         "entriesSeen": 11,
@@ -33433,12 +33413,10 @@
       "label": "FDU Sharing",
       "url": "https://github.com/victkk/FDU-Sharing",
       "kind": "github",
-      "status": "cached",
+      "status": "ok",
       "count": 293,
-      "checkedAt": "2026-12-24T23:45:01.906Z",
-      "lastSuccessAt": "2026-12-24T23:45:01.906Z",
-      "rebuiltAt": "2026-12-24T23:53:21.042Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:55:45.692Z",
+      "lastSuccessAt": "2026-12-24T23:55:45.692Z",
       "stats": {
         "repo": "victkk/FDU-Sharing",
         "requestedRepo": "victkk/FDU-Sharing",
@@ -33459,12 +33437,10 @@
       "label": "FDU Sharing Issues 附件",
       "url": "https://github.com/victkk/FDU-Sharing/issues",
       "kind": "github-issues",
-      "status": "cached",
+      "status": "ok",
       "count": 1,
-      "checkedAt": "2026-12-24T23:45:21.653Z",
-      "lastSuccessAt": "2026-12-24T23:45:21.653Z",
-      "rebuiltAt": "2026-12-24T23:53:21.112Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:55:58.322Z",
+      "lastSuccessAt": "2026-12-24T23:55:58.322Z",
       "stats": {
         "repo": "victkk/FDU-Sharing",
         "pagesSeen": 1,
@@ -33527,12 +33503,10 @@
       "label": "集合与图论真题 ZIP",
       "url": "https://raw.githubusercontent.com/victkk/FDU-Sharing/master/public/resources/集合与图论/集合与图论真题.zip",
       "kind": "archive",
-      "status": "cached",
+      "status": "ok",
       "count": 13,
-      "checkedAt": "2026-12-24T23:45:23.004Z",
-      "lastSuccessAt": "2026-12-24T23:45:23.004Z",
-      "rebuiltAt": "2026-12-24T23:53:21.267Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:55:59.737Z",
+      "lastSuccessAt": "2026-12-24T23:55:59.737Z",
       "stats": {
         "bytesDownloaded": 3568443,
         "entriesSeen": 16,
@@ -33572,12 +33546,10 @@
       "label": "FDU ICMNE Learning Materials",
       "url": "https://github.com/lbxFDUICMNE/Learning_materials_FDU-ICMNE",
       "kind": "github",
-      "status": "cached",
+      "status": "ok",
       "count": 167,
-      "checkedAt": "2026-12-24T23:45:08.461Z",
-      "lastSuccessAt": "2026-12-24T23:45:08.461Z",
-      "rebuiltAt": "2026-12-24T23:53:21.070Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:55:50.417Z",
+      "lastSuccessAt": "2026-12-24T23:55:50.417Z",
       "stats": {
         "repo": "lbxFDUICMNE/Learning_materials_FDU-ICMNE",
         "requestedRepo": "lbxFDUICMNE/Learning_materials_FDU-ICMNE",
@@ -33630,12 +33602,10 @@
       "label": "OpenFudan Coursera",
       "url": "https://github.com/openFudan/fudan-coursera",
       "kind": "github",
-      "status": "cached",
+      "status": "ok",
       "count": 30,
-      "checkedAt": "2026-12-24T23:45:07.990Z",
-      "lastSuccessAt": "2026-12-24T23:45:07.990Z",
-      "rebuiltAt": "2026-12-24T23:53:21.087Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:55:49.919Z",
+      "lastSuccessAt": "2026-12-24T23:55:49.919Z",
       "stats": {
         "repo": "openFudan/fudan-coursera",
         "requestedRepo": "openFudan/fudan-coursera",
@@ -33656,12 +33626,10 @@
       "label": "FDU SDS Lecture Notes",
       "url": "https://github.com/Su-Zi-Zhan/FDU-SDS-Lecture-Notes",
       "kind": "github",
-      "status": "cached",
+      "status": "ok",
       "count": 4,
-      "checkedAt": "2026-12-24T23:45:21.021Z",
-      "lastSuccessAt": "2026-12-24T23:45:21.021Z",
-      "rebuiltAt": "2026-12-24T23:53:21.115Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:56:00.167Z",
+      "lastSuccessAt": "2026-12-24T23:56:00.167Z",
       "stats": {
         "repo": "Su-Zi-Zhan/FDU-SDS-Lecture-Notes",
         "requestedRepo": "Su-Zi-Zhan/FDU-SDS-Lecture-Notes",
@@ -33682,12 +33650,10 @@
       "label": "FDU Course Notes 2024-2025",
       "url": "https://github.com/Snivallus/FDU-Course-Notes-2024-2025",
       "kind": "github",
-      "status": "cached",
+      "status": "ok",
       "count": 42,
-      "checkedAt": "2026-12-24T23:45:00.652Z",
-      "lastSuccessAt": "2026-12-24T23:45:00.652Z",
-      "rebuiltAt": "2026-12-24T23:53:21.047Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:55:46.170Z",
+      "lastSuccessAt": "2026-12-24T23:55:46.170Z",
       "stats": {
         "repo": "Snivallus/FDU-Course-Notes-2024-2025",
         "requestedRepo": "Snivallus/FDU-Course-Notes-2024-2025",
@@ -33708,12 +33674,10 @@
       "label": "leochenx/ExamPaper",
       "url": "https://github.com/leochenx/ExamPaper",
       "kind": "github",
-      "status": "cached",
+      "status": "ok",
       "count": 0,
-      "checkedAt": "2026-12-24T23:45:46.736Z",
-      "lastSuccessAt": "2026-12-24T23:45:46.736Z",
-      "rebuiltAt": "2026-12-24T23:53:21.365Z",
-      "fromCache": true,
+      "checkedAt": "2026-12-24T23:56:03.648Z",
+      "lastSuccessAt": "2026-12-24T23:56:03.648Z",
       "stats": {
         "repo": "leochenx/ExamPaper",
         "requestedRepo": "leochenx/ExamPaper",
@@ -33787,39 +33751,39 @@
   ],
   "report": {
     "command": "update",
-    "offline": true,
-    "candidates": 1083,
+    "offline": false,
+    "candidates": 1058,
     "excluded": 409,
     "records": 555,
-    "duplicatesCollapsed": 127,
+    "duplicatesCollapsed": 119,
     "courses": 85,
     "added": 0,
-    "removed": 3,
+    "removed": 0,
     "sourceErrors": 1,
-    "discovered": 163,
+    "discovered": 107,
     "autoEnabled": [],
     "aliases": {
       "auto-snivallus--fdu-course-notes-2024-fall-": "sds-notes"
     },
     "http": {
-      "requests": 0,
-      "cacheHits": 53,
+      "requests": 47,
+      "cacheHits": 0,
       "retries": 0
     },
     "verification": {
-      "checkedAt": "2026-12-24T23:51:52.155Z",
-      "attempted": 656,
-      "availableToCheck": 656,
+      "checkedAt": "2026-12-24T23:56:47.109Z",
+      "attempted": 100,
+      "availableToCheck": 653,
       "statuses": {
-        "accessible": 651,
+        "accessible": 97,
         "unavailable": 0,
         "restricted": 0,
-        "error": 5
+        "error": 3
       },
       "http": {
-        "requests": 677,
+        "requests": 110,
         "cacheHits": 0,
-        "retries": 5
+        "retries": 7
       }
     }
   }
