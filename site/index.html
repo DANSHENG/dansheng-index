@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>复旦往年题索引 · 旦生</title>
+<meta name="description" content="按课程查找网上公开的复旦往年试卷、回忆题和答案。只收链接，注明出处。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E419C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="./"><svg viewBox="34 13 132 140" aria-hidden="true"><path class="up" d="M54 74 L54 46 C54 32.4 63.6 24 78 24 L122 24 C136.4 24 146 32.4 146 46 L146 74 L130 82 L116 68 L100 82 L84 68 L70 82 Z"/><path class="lo" d="M54 84 L70 92 L84 78 L100 92 L116 78 L130 92 L146 84 C146 118 128 142 100 142 C72 142 54 118 54 84 Z"/><ellipse class="ey" cx="82" cy="46" rx="7" ry="10"/><ellipse class="ey" cx="118" cy="46" rx="7" ry="10"/></svg>往年题索引</a>
+  <a class="quiet" href="https://dansheng.github.io/">旦生 App</a>
+</header>
+
+<main class="wrap">
+  <h1>复旦往年题索引</h1>
+  <p class="lead" id="summary">按课程查找网上公开的往年试卷、回忆题和答案。</p>
+
+  <form id="filters" role="search">
+    <input id="q" type="search" placeholder="课程、教师或年份，如 大物 2022" aria-label="搜索往年题" autocomplete="off" enterkeyhint="search">
+    <div class="row">
+      <label>考试<select id="exam"><option value="">全部</option><option value="midterm">期中</option><option value="final">期末</option></select></label>
+      <label>类型<select id="kind"><option value="">全部</option><option value="exam">试卷</option><option value="answer">答案</option><option value="recollection">回忆题</option><option value="mock">模拟卷</option><option value="partial">片段</option></select></label>
+      <label>年份<select id="year"><option value="">全部</option></select></label>
+    </div>
+  </form>
+
+  <section aria-live="polite"><div class="head"><h2 id="heading">课程</h2><button type="button" id="back" hidden>全部课程</button></div><div id="list"><p class="empty">正在读取…</p></div></section>
+  <noscript><p class="empty">这个页面需要 JavaScript。也可以直接下载 <a href="v1/exams.json">exams.json</a>。</p></noscript>
+</main>
+
+<footer class="wrap">
+  <h2>说明</h2>
+  <ul>
+    <li>这里只有链接和分类，不存放任何试卷。文件属于原作者，请以来源页面为准。</li>
+    <li>课程、年份和类型按文件名自动整理，没有逐份核对，可能有错。</li>
+    <li>希望移除某个链接，或者发现分类有误，请到 <a href="https://github.com/DANSHENG/dansheng-index/issues">GitHub Issues</a> 告诉我们。</li>
+    <li>学生自己做的网站，和学校官方没有关系。</li>
+  </ul>
+  <h2>来源</h2>
+  <ul id="sources"></ul>
+  <p class="quiet"><span id="updated"></span><a href="v1/exams.json">数据文件</a> · <a href="https://github.com/DANSHENG/dansheng-index">源代码</a></p>
+</footer>
+</body>
+</html>

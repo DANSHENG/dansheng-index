@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.cache/
+.env
+*.tmp
+# 本机的搜索线索，不公开
+targets.txt
+data/search-state.json
+data/search-results.json
+data/search-report.json
+data/discovered-sources.json

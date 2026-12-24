@@ -1,0 +1,21 @@
+[
+  {"id":"fdu-sharing","label":"FDU Sharing","kind":"github","repo":"victkk/FDU-Sharing","url":"https://github.com/victkk/FDU-Sharing"},
+  {"id":"sds-notes","label":"FDU Course Notes 2024-2025","kind":"github","repo":"Snivallus/FDU-Course-Notes-2024-2025","url":"https://github.com/Snivallus/FDU-Course-Notes-2024-2025"},
+  {"id":"icmne","label":"FDU ICMNE Learning Materials","kind":"github","repo":"lbxFDUICMNE/Learning_materials_FDU-ICMNE","url":"https://github.com/lbxFDUICMNE/Learning_materials_FDU-ICMNE"},
+  {"id":"open-fudan","label":"OpenFudan Coursera","kind":"github","repo":"openFudan/fudan-coursera","url":"https://github.com/openFudan/fudan-coursera"},
+  {"id":"cs-materials","label":"FDU CS Class Materials","kind":"github","repo":"PrincipleZheng/FDU-CS-ClassMaterials","url":"https://github.com/PrincipleZheng/FDU-CS-ClassMaterials"},
+  {"id":"data-structure","label":"FDU Data Structure H","kind":"github","repo":"wgyhm/FDU-DataStructureH","url":"https://github.com/wgyhm/FDU-DataStructureH"},
+  {"id":"auto-garyagasa-datastructure_2025fall","label":"garyagasa 数据结构 2025 秋","kind":"github","repo":"garyagasa/DataStructure_2025Fall","url":"https://github.com/garyagasa/DataStructure_2025Fall"},
+  {"id":"calculus-a2","label":"FDU Calculus A II","kind":"github","repo":"hecfhb/fdu-course-advanced-mathematics-a-ii-26spring","url":"https://github.com/hecfhb/fdu-course-advanced-mathematics-a-ii-26spring","course":"高等数学A下"},
+  {"id":"sds-lecture-notes","label":"FDU SDS Lecture Notes","kind":"github","repo":"Su-Zi-Zhan/FDU-SDS-Lecture-Notes","url":"https://github.com/Su-Zi-Zhan/FDU-SDS-Lecture-Notes"},
+  {"id":"fdu-sharing-issues","label":"FDU Sharing Issues 附件","kind":"github-issues","repo":"victkk/FDU-Sharing","url":"https://github.com/victkk/FDU-Sharing/issues","maxPages":3,"maxCommentIssues":20,"maxCommentPages":2},
+  {"id":"ds-zip","label":"数据结构真题 ZIP","kind":"archive","course":"数据结构","url":"https://raw.githubusercontent.com/victkk/FDU-Sharing/master/public/resources/数据结构/数据结构真题(1).zip","pageUrl":"https://github.com/victkk/FDU-Sharing/blob/master/public/resources/数据结构/数据结构真题%281%29.zip"},
+  {"id":"graph-zip","label":"集合与图论真题 ZIP","kind":"archive","course":"集合与图论","url":"https://raw.githubusercontent.com/victkk/FDU-Sharing/master/public/resources/集合与图论/集合与图论真题.zip","pageUrl":"https://github.com/victkk/FDU-Sharing/blob/master/public/resources/集合与图论/集合与图论真题.zip"},
+  {"id":"kmath","label":"科数网公开试卷","kind":"html","adapter":"kmath","url":"https://kmath.cn/m/papername.aspx?name=&paperid=1218","seedUrls":["https://kmath.cn/m/papername.aspx?name=&paperid=1218","https://kmath.cn/math/Share_Paper.aspx?paperid=471&t=print","https://kmath.cn/math/Share_Paper.aspx?paperid=824&t=share"],"allowedHosts":["kmath.cn"],"pathPrefixes":["/m/papername.aspx","/math/Share_Paper.aspx"],"maxPages":200,"maxDepth":2},
+  {"id":"torsor","label":"谢启鸿高等代数博客","kind":"html","adapter":"torsor","url":"https://www.cnblogs.com/torsor/","seedUrls":["https://www.cnblogs.com/torsor/","https://www.cnblogs.com/torsor/p/11137934.html","https://www.cnblogs.com/torsor/p/18945725","https://www.cnblogs.com/torsor/p/18945663"],"allowedHosts":["www.cnblogs.com"],"pathPrefixes":["/torsor/"],"maxPages":30,"maxDepth":2},
+  {"id":"fudan-math","label":"复旦数学分析公开试卷","kind":"html","adapter":"fudan-math","url":"https://math.fudan.edu.cn/anal/34391/list.htm","allowedHosts":["math.fudan.edu.cn"],"pathPrefixes":["/anal/","/_upload/article/files/"],"maxPages":200,"maxDepth":2},
+  {"id":"fudan-algebra","label":"复旦高等代数公开试卷","kind":"html","adapter":"fudan-algebra","url":"https://gdds.jpkc.fudan.edu.cn/25970/list.htm","allowedHosts":["gdds.jpkc.fudan.edu.cn"],"pathPrefixes":["/25970/","/_upload/article/files/","/"],"maxPages":200,"maxDepth":2},
+  {"id":"awesome-fudan","label":"Awesome Fudan 来源导航","kind":"discovery","repo":"jeekzhang/Awesome-Fudan","url":"https://github.com/jeekzhang/Awesome-Fudan"},
+  {"id":"guidebook","label":"FDU GuideBook 学习指南","kind":"discovery","url":"https://fduguidebook.com/study/","allowedHosts":["fduguidebook.com"],"pathPrefixes":["/study/"],"maxPages":200,"maxDepth":2},
+  {"id":"notion-open","label":"FDU Notion 开放题库","kind":"pending","url":"https://same-smile-119.notion.site/FDU-82b7f0265fc743f7a9bbf32293495b52","reason":"公开页面需要动态渲染；附件直链尚未核实，暂仅保存来源入口。"}
+]

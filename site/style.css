@@ -1,0 +1,45 @@
+/* 沿用旦生官网的配色 */
+:root{color-scheme:light;--bg:#fff;--ink:#0a1f44;--mut:#46577a;--line:#d5dfee;--soft:#eef3fb;--up:#0E419C;--lo:#3B6FC4;--link:#0E419C;--focus:#3B6FC4}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0E419C;--ink:#fff;--mut:#cfdcf2;--line:#3d6cbf;--soft:#1450ad;--up:#fff;--lo:#A9C2EA;--link:#fff;--focus:#F4B6C2}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--link)}
+h1,h2,h3,p,ul{margin:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding-inline:max(4vw,16px)}
+.quiet{color:var(--mut)}
+.nav{display:flex;justify-content:space-between;align-items:center;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;text-decoration:none;color:inherit}
+.brand svg{width:30px;height:30px}.up{fill:var(--up)}.lo{fill:var(--lo)}.ey{fill:var(--bg)}
+h1{font-size:clamp(30px,5vw,44px);font-weight:900;line-height:1.2;margin-top:28px}
+.lead{color:var(--mut);margin-top:10px}
+form{margin:24px 0 8px;display:grid;gap:12px}
+input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px}
+input{width:100%;padding:0 16px;min-height:52px;font-size:17px;background:var(--soft)}
+input::placeholder{color:var(--mut);opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px}
+.row label{display:flex;align-items:center;gap:8px;color:var(--mut)}
+select{padding:0 10px;color:var(--ink)}
+button{padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin:24px 0 8px}
+h2{font-size:20px;line-height:1.35}
+.courses{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));column-gap:28px}
+.courses a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;padding:6px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.courses a:hover span:first-child{text-decoration:underline}
+.courses span:last-child{color:var(--mut);font-variant-numeric:tabular-nums}
+h3{font-size:16px;margin:22px 0 2px}
+.exams{list-style:none;padding:0}
+.exams li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.title{overflow-wrap:anywhere;font-weight:500}
+.meta{color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+.open{grid-column:2;grid-row:1/3;display:flex;gap:4px}
+.open a{display:flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap}
+.more{margin:18px auto;display:block}
+.empty{color:var(--mut);padding:28px 0}
+footer{margin-top:56px;padding-block:28px 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer h2{font-size:15px;color:var(--ink);margin:0 0 6px}
+footer ul{padding-left:20px;margin-bottom:20px}
+#sources{columns:280px;column-gap:28px}
+@media (max-width:560px){.exams li{grid-template-columns:minmax(0,1fr)}.open{grid-column:1;grid-row:auto;margin-left:-10px}.row{gap:8px 12px}.row label{font-size:14px;gap:5px}select{padding:0 6px}}

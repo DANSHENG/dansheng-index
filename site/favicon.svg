@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 200 200" role="img" aria-label="旦生">
+  <rect width="200" height="200" rx="46" fill="#0E419C"/>
+  <g transform="translate(25 25) scale(0.75)">
+    <path d="M54 74 L54 46 C54 32 64 24 78 24 L122 24 C136 24 146 32 146 46 L146 74 L130 82 L116 68 L100 82 L84 68 L70 82 Z M75 46 A7 10 0 1 0 89 46 A7 10 0 1 0 75 46 Z M111 46 A7 10 0 1 0 125 46 A7 10 0 1 0 111 46 Z" fill="#FFFFFF" fill-rule="evenodd"/>
+    <path d="M54 84 L70 92 L84 78 L100 92 L116 78 L130 92 L146 84 C146 115 130 142 100 142 C70 142 54 115 54 84 Z" fill="#A9C2EA"/>
+    <path d="M24 150 C56 182 144 182 176 150" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"/>
+  </g>
+</svg>

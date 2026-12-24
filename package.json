@@ -1,0 +1,23 @@
+{
+  "name": "dansheng-index",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "description": "复旦往年题索引：公开资料的链接和分类，不存试卷",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "update": "node --env-file-if-exists=.env src/cli.js update",
+    "verify": "node --env-file-if-exists=.env src/cli.js verify",
+    "build": "node src/cli.js build",
+    "test": "node --test",
+    "crawl": "node --env-file-if-exists=.env src/cli.js crawl",
+    "discover": "node --env-file-if-exists=.env src/cli.js discover"
+  },
+  "dependencies": {
+    "cheerio": "1.1.2",
+    "iconv-lite": "^0.7.3",
+    "robots-parser": "^3.0.1",
+    "yauzl": "^3.4.0"
+  }
+}
