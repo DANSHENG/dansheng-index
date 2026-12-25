@@ -55,8 +55,8 @@ export function inOrder(a, b) {
 export function details(exam) {
   const when = exam.academicYear ? `${exam.academicYear} 学年` : exam.year ? `${exam.year} 年` : AFTER.includes(exam.kind) ? '' : '年份不详'; // a folder of homework has no year to miss
   const teachers = exam.teachers || (exam.initials || []).map(value => value.toUpperCase());
-  const { format, scans, size } = exam.links[0];
+  const { format, scans, size, login } = exam.links[0];
   const file = scans ? `扫描件 ${scans.length} 页` : format?.toUpperCase();
   return [when + (SEMESTER[exam.semester] ? ` ${SEMESTER[exam.semester]}` : ''), EXAM[exam.exam], KIND[exam.kind], teachers.join('、'),
-    file && size >= 1e6 ? `${file} ${(size / 1e6).toFixed(1)} MB` : file].filter(Boolean).join(' · ');
+    file && size >= 1e6 ? `${file} ${(size / 1e6).toFixed(1)} MB` : file, login && `需登录${login}`].filter(Boolean).join(' · ');
 }

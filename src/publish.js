@@ -9,6 +9,7 @@ export const FEED_VERSION = 1;
 function httpUrl(value) {
   try {
     const url = new URL(value);
+    if (url.hostname === 'www.cnblogs.com') url.protocol = 'https:'; // its pages link to each other over http, which the app does not open
     return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password ? url.href : undefined;
   } catch { return undefined; }
 }
@@ -31,6 +32,7 @@ function link(origin) {
     archive,
     entry: archive ? origin.archiveEntry : undefined,
     scans: scans.length ? scans : undefined,
+    login: origin.login,
   };
 }
 

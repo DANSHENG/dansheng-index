@@ -246,5 +246,6 @@
   {"id":"fdmath","label":"复旦数学资源库","kind":"fdmath","url":"https://fdmathpage.com/"},
   {"id":"awesome-fudan","label":"Awesome Fudan 来源导航","kind":"discovery","repo":"jeekzhang/Awesome-Fudan","url":"https://github.com/jeekzhang/Awesome-Fudan"},
   {"id":"guidebook","label":"FDU GuideBook 学习指南","kind":"discovery","url":"https://fduguidebook.com/study/","allowedHosts":["fduguidebook.com"],"pathPrefixes":["/study/"],"maxPages":200,"maxDepth":2},
-  {"id":"notion-open","label":"FDU Notion 开放题库","kind":"notion","url":"https://same-smile-119.notion.site/FDU-82b7f0265fc743f7a9bbf32293495b52"}
+  {"id":"notion-open","label":"FDU Notion 开放题库","kind":"notion","url":"https://same-smile-119.notion.site/FDU-82b7f0265fc743f7a9bbf32293495b52"},
+  {"id":"bbs-lessons","label":"日月光华 BBS 课务版","kind":"list","items":"lists/bbs-lessons.json","login":"日月光华","url":"https://bbs.fudan.edu.cn/bbs/doc?board=Lessons"}
 ]

@@ -92,6 +92,6 @@ test('a whole site can be one entry, notes unless its type says otherwise', asyn
   assert.deepEqual(exams.map(({ id, ...exam }) => exam), [{
     course: '攻略与指南', title: '新生指南', year: undefined, academicYear: undefined, semester: undefined, exam: undefined,
     kind: 'notes', teachers: undefined, initials: undefined,
-    links: [{ source: 'guide', page: 'https://example.org/guide/', file: undefined, format: undefined, size: undefined, archive: undefined, entry: undefined, scans: undefined }],
+    links: [{ source: 'guide', page: 'https://example.org/guide/', file: undefined, format: undefined, size: undefined, archive: undefined, entry: undefined, scans: undefined, login: undefined }],
   }]);
 });
