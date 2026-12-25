@@ -41,5 +41,6 @@ h3{font-size:16px;margin:22px 0 2px}
 footer{margin-top:56px;padding-block:28px 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 footer h2{font-size:15px;color:var(--ink);margin:0 0 6px}
 footer ul{padding-left:20px;margin-bottom:20px}
-#sources{columns:280px;column-gap:28px}
+details{margin-bottom:20px}summary{cursor:pointer;min-height:32px;align-content:center;width:max-content}
+#sources{columns:280px;column-gap:28px;margin:8px 0 0}
 @media (max-width:560px){.exams li{grid-template-columns:minmax(0,1fr)}.open{grid-column:1;grid-row:auto;margin-left:-10px}.row{gap:8px 12px}.row label{font-size:14px;gap:5px}select{padding:0 6px}}

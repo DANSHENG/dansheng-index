@@ -25,7 +25,7 @@ function githubFixture(tree) {
 test('GitHub uses pinned commits, UTF-8 paths, and filters non-exam images', async () => {
   const source = { id: 'sharing', kind: 'github', repo: 'victkk/FDU-Sharing', url: 'https://github.com/victkk/FDU-Sharing' };
   const client = fixtureClient({ json: githubFixture([
-    { type: 'blob', path: 'public/resources/大学物理/期中+答案.pdf', sha: 'blob1', size: 100 },
+    { type: 'blob', path: 'public/resources/大学物理/期中+答案.pdf', sha: 'blob1', size: 1000 },
     { type: 'blob', path: 'public/resources/大学物理/期末/1.png', sha: 'blob2', size: 100 },
     { type: 'blob', path: 'public/resources/大学物理/笔记/figures/2.png', sha: 'blob3', size: 100 },
     { type: 'blob', path: 'public/resources/大学物理/期末.txt', sha: 'empty', size: 0 },
@@ -36,6 +36,13 @@ test('GitHub uses pinned commits, UTF-8 paths, and filters non-exam images', asy
   assert.equal(result.candidates[0].commit, 'commit1');
   assert.match(result.candidates[0].fileUrl, /\/commit1\/.*%E6%9C%9F.*%2B/);
   assert.equal(result.stats.filesSeen, 4);
+});
+
+test('a file kept in Git LFS is opened on its page, not by the address of its pointer', async () => {
+  const source = { id: 'sharing', kind: 'github', repo: 'victkk/FDU-Sharing' };
+  const { candidates: [candidate] } = await collectSource(source, fixtureClient({ json: githubFixture([{ type: 'blob', path: 'public/resources/大学物理/2023期末.pdf', sha: 'blob1', size: 132 }]) }));
+  assert.equal(candidate.fileUrl, undefined);
+  assert.match(candidate.pageUrl, /\/blob\/commit1\//);
 });
 
 test('truncated recursive GitHub trees are traversed without silently losing files', async () => {

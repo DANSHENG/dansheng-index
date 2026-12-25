@@ -1,4 +1,4 @@
-import { byYear, courses, details, find } from './search.js';
+import { courses, details, find, inOrder } from './search.js';
 
 const $ = id => document.getElementById(id);
 const FILTERS = ['q', 'exam', 'kind', 'year'];
@@ -62,7 +62,7 @@ function draw() {
   let left = shown;
   for (const [name] of courses(found)) {
     if (left <= 0) break;
-    const exams = found.filter(exam => exam.course === name).sort(byYear);
+    const exams = found.filter(exam => exam.course === name).sort(inOrder);
     if (!course) parts.push(el('h3', {}, el('a', { href: address({ course: name }) }, name)));
     parts.push(el('ul', { className: 'exams' }, ...exams.slice(0, left).map(row)));
     left -= exams.length;
@@ -108,9 +108,10 @@ try {
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   feed = await response.json();
   const names = courses(feed.exams);
-  $('summary').textContent = `${feed.exams.length} 份网上公开的试卷、回忆题、答案和笔记，${names.length} 门课，都注明出处。`;
+  $('summary').textContent = `${feed.exams.length} 份网上公开的试卷、回忆题、答案、笔记、作业、实验和课件，${names.length} 门课，都注明出处。`;
   $('year').append(...[...new Set(feed.exams.map(exam => exam.year).filter(Boolean))].sort((a, b) => b - a)
     .map(year => el('option', { value: String(year) }, String(year))));
+  $('source-count').textContent = `${feed.sources.length} 个来源`;
   $('sources').append(...feed.sources.map(source => el('li', {}, link(source.name, source.url) ?? source.name)));
   $('updated').textContent = `更新于 ${new Date(feed.generatedAt).toLocaleDateString('zh-CN')} · `;
   restore();

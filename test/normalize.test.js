@@ -83,9 +83,9 @@ test('actual ICS mid-exam solution filenames are answers rather than extra exam 
 });
 
 test('exam parent directories do not turn homework and slides into exam papers', () => {
-  for (const title of ['Homework 1.pdf', 'Lecture 3.pdf', '期末考试要求.docx', '2025期末情况分析', 'README.md']) {
-    assert.equal(normalizeCandidate(candidate({ title, path: `Homework & Exam/历年试卷/${title}` })), null, title);
-  }
+  const type = title => normalizeCandidate(candidate({ title, path: `Homework & Exam/历年试卷/${title}` }))?.materialType;
+  assert.deepEqual(['Homework 1.pdf', 'Lecture 3.pdf', '实验报告.docx'].map(type), ['homework', 'slides', 'lab']);
+  for (const title of ['期末考试要求.docx', '2025期末情况分析', 'README.md', '期末pre.pptx']) assert.equal(type(title), undefined, title);
   assert.equal(normalizeCandidate(candidate({ title: '期末复习资料.pdf', path: '数据结构/历年试卷/期末复习资料.pdf' })).materialType, 'notes');
   assert.equal(normalizeCandidate(candidate({ title: '2009A卷.pdf', path: '大学物理/历年试卷/2009A卷.pdf' })).materialType, 'exam');
 });
@@ -236,7 +236,11 @@ test('words inside other words do not decide the type', () => {
   assert.equal(type('2022期末试卷有答案.pdf'), 'exam');
   assert.equal(type('2023ds_final_answer.pdf'), 'answer');
   assert.equal(type('2022期末_Solution.pdf'), 'answer');
-  assert.equal(type('思考题.pdf'), undefined);
+  assert.equal(type('思考题.pdf'), 'homework');
+  assert.equal(type('第七章小测.pdf'), 'exam');
+  assert.equal(type('军理题库.pdf', { materialHint: 'exam' }), 'homework');
+  assert.equal(type('期末模拟练习.pdf', { materialHint: 'exam' }), 'mock');
+  assert.equal(type('实验班通知.pdf'), undefined);
   assert.equal(type('期末划重点.pdf'), 'notes');
   assert.equal(type('期末成绩.docx'), undefined);
   assert.equal(type('研究生课程试卷（样张）.docx'), undefined);
@@ -246,6 +250,7 @@ test('short academic years, entry years and dates give the right year', () => {
   const year = title => { const record = normalizeCandidate(candidate({ title, path: title })); return [record.year, record.semester]; };
   assert.deepEqual(year('23-24秋期中.pdf'), [2023, 'autumn']);
   assert.deepEqual(year('19-20第二学期 期末卷.pdf'), [2020, 'spring']);
+  assert.deepEqual(year('18-2019学年第一学期 期末卷.pdf'), [2018, 'autumn']);
   assert.deepEqual(year('期末试卷 2021-06-A.pdf'), [2021, null]);
   assert.deepEqual(year('2010年前的真题.docx'), [null, null]);
 });
@@ -267,4 +272,12 @@ test('spaces are dropped from Chinese course names only', () => {
   assert.equal(normalizeCourse('大学 物理 B （上）'), '大学物理B上');
   assert.equal(normalizeCourse('Python 程序设计'), 'Python程序设计');
   assert.equal(normalizeCourse('Essay Writing'), 'Essay Writing');
+});
+
+test('a copy that is known to be a paper names the merged record', () => {
+  const blobSha = 'c'.repeat(40);
+  const copy = (sourceId, title, materialHint) => normalizeCandidate(candidate({ sourceId, title, path: title, blobSha, materialHint, pageUrl: `https://example.org/${sourceId}`, fileUrl: undefined }));
+  const [record, ...rest] = mergeRecords([copy('a', '2022 习题课 lxh.pdf', 'homework'), copy('b', '期中.pdf', 'exam')]);
+  assert.equal(rest.length, 0);
+  assert.deepEqual([record.materialType, record.title], ['exam', '期中.pdf']);
 });

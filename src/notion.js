@@ -1,16 +1,15 @@
-import { NOTES, PAPER } from './words.js';
+import { PAPER, materialOf } from './words.js';
 
 // A public Notion database, read as its own web page reads it, without an account.
 // One row is a course with one teacher; the row's page holds files, photos or
 // remembered questions. Attachment addresses expire, so links go to the page,
 // at the block where the file is.
 const NAMED = new RegExp(`${PAPER}|回忆|样卷|mid[-_ ]?term|final|[AB]\\s*卷|(?<!\\d)20\\d{2}(?!\\d)`, 'i');
-const NOTED = new RegExp(NOTES, 'i');
+const PAPER_NAME = new RegExp(`${PAPER}|回忆|样卷|mid[-_ ]?term|final`, 'i');
 const FILE = /\.(?:pdf|docx?|pptx?|zip|rar)$/i;
 const IMAGE = /\.(?:png|jpe?g|webp)$/i;
 const TEXT = /^(?:text|quote|callout|toggle|equation|code|(?:sub_){0,2}header|(?:numbered|bulleted)_list)$/;
 const STUDENT_ID = /(?<!\d)\d{11}(?!\d)/;
-const PRIVATE = /来自树洞/; // copied from a forum that needs an account
 
 const plain = property => (property || []).map(part => part[0]).join('').trim();
 const value = item => item?.value?.value ?? item?.value;
@@ -31,7 +30,6 @@ const oneTeacher = (teacher, title) => !/[、,，/;；]/.test(teacher) && !/班|
 /** The materials on one row's page. */
 export function rowMaterials(blocks) {
   const texts = blocks.filter(block => TEXT.test(block.type)).map(block => ({ id: block.id, text: plain(block.properties?.title) }));
-  if (texts.some(block => PRIVATE.test(block.text))) return [];
   const files = [];
   const seen = new Set();
   let photos = 0;
@@ -40,12 +38,12 @@ export function rowMaterials(blocks) {
     const name = plain(block.properties?.title);
     const image = block.type === 'image' || IMAGE.test(name);
     if (image) photos++;
-    if (!(NAMED.test(name) || NOTED.test(name)) || STUDENT_ID.test(name)) continue;
+    if (!(NAMED.test(name) || materialOf(name)) || STUDENT_ID.test(name)) continue;
     if (/\.[a-z]\w{1,3}$/i.test(name) && !FILE.test(name) && !IMAGE.test(name)) continue;
     const key = `${name}|${plain(block.properties?.size)}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    files.push({ blockId: block.id, title: name.replace(/\.(?:zip|rar)$/i, '（压缩包）'), hint: image ? 'partial' : 'exam', key });
+    files.push({ blockId: block.id, title: name.replace(/\.(?:zip|rar)$/i, '（压缩包）'), hint: image ? 'partial' : (PAPER_NAME.test(name) && !/习题课/.test(name) ? null : materialOf(name)) ?? 'exam', key });
   }
   // A note beside the files is often only a remark; alone it is the material.
   const length = texts.map(block => block.text.replace(/https?:\/\/\S+/g, '')).filter(text => !/^来源/.test(text)).join('').length;

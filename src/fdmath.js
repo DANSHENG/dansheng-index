@@ -1,11 +1,12 @@
-import { PAPER } from './words.js';
+import { HOMEWORK, PAPER } from './words.js';
 
 // fdmathpage.com draws its pages from JSON. A course is a tree of pages; papers
 // sit under a page called 「试卷: 课程」 or are named as papers themselves. Notes
-// are one page, 「讲义: 课程」, with or without chapters under it.
+// are one page, 「讲义: 课程」, with or without chapters under it, and so are exercises.
 const CONTAINER = /^试[卷题]\s*[:：]\s*/;
 const NAMED = new RegExp(PAPER);
 const NOTE = /^[^:：]*(?:笔记|讲义|提纲|注疏|集注)|\b(?:notes?|review)\b/i;
+const EXERCISES = new RegExp(HOMEWORK, 'i');
 const ADMISSION = /夏令营|转专业|博资考|英才班/; // entrance tests, not course exams
 const MIN_TEXT = 100; // a page that only lists its children has no text of its own
 
@@ -34,17 +35,17 @@ function papers(course, documents) {
   return found;
 }
 
-/** Pages of notes; the chapters below one belong to it. */
-function notes(documents) {
+/** Pages of notes or exercises; the chapters below one belong to it. */
+function materials(documents, isKind) {
   const pages = documents.filter(page => !page.archived);
   const byId = new Map(pages.map(page => [page.id, page]));
   const parents = new Set(pages.map(page => page.parent_id));
-  const isNote = page => NOTE.test(page.title) && !NAMED.test(page.title) && !CONTAINER.test(page.title);
+  const isOne = page => isKind(page.title) && !NAMED.test(page.title) && !CONTAINER.test(page.title);
   return pages.filter(page => {
-    if (!isNote(page) || (!parents.has(page.id) && text(page).length < MIN_TEXT)) return false;
+    if (!isOne(page) || (!parents.has(page.id) && text(page).length < MIN_TEXT)) return false;
     const seen = new Set([page]);
     for (let next = byId.get(page.parent_id); next && !seen.has(next); next = byId.get(next.parent_id)) {
-      if (isNote(next) || CONTAINER.test(next.title)) return false;
+      if (isOne(next) || CONTAINER.test(next.title)) return false;
       seen.add(next);
     }
     return true;
@@ -66,7 +67,8 @@ export async function collectFdmath(source, client) {
       const name = course.title.trim();
       const found = [
         ...papers(name, documents).map(item => ({ ...item, materialHint: 'exam' })),
-        ...notes(documents).map(page => ({ page, title: page.title, courseRaw: name, materialHint: 'notes' })),
+        ...materials(documents, title => NOTE.test(title)).map(page => ({ page, title: page.title, courseRaw: name, materialHint: 'notes' })),
+        ...materials(documents, title => EXERCISES.test(title) && !NOTE.test(title)).map(page => ({ page, title: page.title, courseRaw: name, materialHint: 'homework' })),
       ];
       for (const { page, title, courseRaw, materialHint } of found) {
         candidates.push({
