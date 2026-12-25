@@ -30,7 +30,7 @@ export class HttpClient {
     await next;
   }
 
-  async request(value, { method = 'GET', headers = {}, redirect = 'follow' } = {}) {
+  async request(value, { method = 'GET', headers = {}, redirect = 'follow', body } = {}) {
     const url = safeHttpUrl(value);
     if (!url) throw new Error('Only public HTTP(S) source URLs are supported');
     const host = new URL(url).hostname;
@@ -41,7 +41,7 @@ export class HttpClient {
       let response;
       try {
         this.metrics.requests++;
-        response = await this.fetchImpl(url, { method, headers: requestHeaders, redirect, signal: AbortSignal.timeout(this.timeoutMs) });
+        response = await this.fetchImpl(url, { method, headers: requestHeaders, redirect, body, signal: AbortSignal.timeout(this.timeoutMs) });
       } catch (error) {
         if (attempt === 2) throw new HttpError(`Network request failed: ${error.message}`, null, url);
         this.metrics.retries++;
@@ -65,8 +65,10 @@ export class HttpClient {
     }
   }
 
-  async getText(url) {
-    const key = createHash('sha256').update(url).digest('hex');
+  /** With a `payload`, the read-only query is posted as JSON and cached the same way. */
+  async getText(url, payload) {
+    const body = payload && JSON.stringify(payload);
+    const key = createHash('sha256').update(body ? `${url}\n${body}` : url).digest('hex');
     const cachePath = join(this.cacheDir, `${key}.json`);
     const cached = await readJson(cachePath);
     if (this.offline) {
@@ -74,21 +76,23 @@ export class HttpClient {
       this.metrics.cacheHits++;
       return cached.body;
     }
-    const headers = {};
-    if (cached?.etag) headers['If-None-Match'] = cached.etag;
-    if (cached?.lastModified) headers['If-Modified-Since'] = cached.lastModified;
-    const response = await this.request(url, { headers });
+    const headers = body ? { 'Content-Type': 'application/json' } : {};
+    if (!body && cached?.etag) headers['If-None-Match'] = cached.etag;
+    if (!body && cached?.lastModified) headers['If-Modified-Since'] = cached.lastModified;
+    const response = await this.request(url, body ? { method: 'POST', headers, body } : { headers });
     if (response.status === 304 && cached) { this.metrics.cacheHits++; return cached.body; }
     if (!response.ok) {
       await response.body?.cancel();
       throw new HttpError(`HTTP ${response.status}`, response.status, url);
     }
-    const body = (await readBounded(response, 16 * 1024 * 1024)).toString('utf8');
-    await atomicWrite(cachePath, JSON.stringify({ url, body, etag: response.headers.get('etag'), lastModified: response.headers.get('last-modified'), fetchedAt: new Date().toISOString() }));
-    return body;
+    const text = (await readBounded(response, 16 * 1024 * 1024)).toString('utf8');
+    await atomicWrite(cachePath, JSON.stringify({ url, body: text, etag: response.headers.get('etag'), lastModified: response.headers.get('last-modified'), fetchedAt: new Date().toISOString() }));
+    return text;
   }
 
   async getJson(url) { return JSON.parse(await this.getText(url)); }
+
+  async postJson(url, payload) { return JSON.parse(await this.getText(url, payload)); }
 
   async assertAllowed(url) {
     const origin = new URL(url).origin;
@@ -195,7 +199,7 @@ export async function verifyOrigin(origin, client) {
     const complete = results.length === origin.assets.length;
     return { checkedAt: new Date().toISOString(), method: 'scan_group', status: complete && results.every(r => r.status === 'accessible') ? 'accessible' : 'error', contentVerified: false, checkedPages: results.length, totalPages: origin.assets.length, assetChecks: results, ...(!complete ? { error: 'Only the first 20 scan pages were checked; group availability is not confirmed' } : results.some(r => r.status !== 'accessible') ? { error: 'One or more scan pages are unavailable or unverified' } : {}) };
   }
-  const url = origin.archiveUrl || origin.fileUrl || origin.pageUrl;
+  const url = origin.archiveUrl || origin.fileUrl || origin.checkUrl || origin.pageUrl;
   const result = { checkedAt: new Date().toISOString(), status: 'error', method: 'GET-prefix' };
   try {
     const response = await client.request(url, { headers: { Range: 'bytes=0-8191' } });
@@ -220,7 +224,7 @@ export async function verifyOrigin(origin, client) {
     if (!prefix.length) throw new Error('Empty response');
     if (text.startsWith('version https://git-lfs.github.com/spec/')) throw new Error('Git LFS pointer; file content has not been checked');
     if (origin.archiveUrl && !(prefix[0] === 0x50 && prefix[1] === 0x4b)) throw new Error('Expected ZIP archive signature');
-    const signatures = { pdf: b => b.subarray(0, 1024).includes(Buffer.from('%PDF-')), docx: b => b[0] === 0x50 && b[1] === 0x4b, doc: b => b.subarray(0, 4).equals(Buffer.from([0xd0, 0xcf, 0x11, 0xe0])), png: b => b.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47])), jpg: b => b[0] === 0xff && b[1] === 0xd8, jpeg: b => b[0] === 0xff && b[1] === 0xd8, webp: b => b.subarray(0, 4).toString('ascii') === 'RIFF' && b.subarray(8, 12).toString('ascii') === 'WEBP' };
+    const signatures = { pdf: b => b.subarray(0, 1024).includes(Buffer.from('%PDF-')), docx: b => b[0] === 0x50 && b[1] === 0x4b, pptx: b => b[0] === 0x50 && b[1] === 0x4b, doc: b => b.subarray(0, 4).equals(Buffer.from([0xd0, 0xcf, 0x11, 0xe0])), ppt: b => b.subarray(0, 4).equals(Buffer.from([0xd0, 0xcf, 0x11, 0xe0])), png: b => b.subarray(0, 4).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47])), jpg: b => b[0] === 0xff && b[1] === 0xd8, jpeg: b => b[0] === 0xff && b[1] === 0xd8, webp: b => b.subarray(0, 4).toString('ascii') === 'RIFF' && b.subarray(8, 12).toString('ascii') === 'WEBP' };
     if (origin.fileUrl && extension && !['html', 'htm'].includes(extension) && /^\s*(?:<!doctype html|<html)/i.test(text)) throw new Error('Expected attachment but received an HTML page');
     if (origin.fileUrl && signatures[extension] && !signatures[extension](prefix)) throw new Error(`Response does not match .${extension} file signature`);
     if (origin.fileUrl && ['txt', 'md'].includes(extension) && /^\s*(?:<!doctype html|<html)/i.test(text)) throw new Error('Expected text file but received an HTML page');

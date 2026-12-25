@@ -66,4 +66,6 @@ test('the scheduled run reads GitHub only', () => {
   assert.equal(onGithub({ kind: 'archive', url: 'https://raw.githubusercontent.com/a/b/x.zip' }), true);
   assert.equal(onGithub({ kind: 'html', url: 'https://math.fudan.edu.cn/anal/' }), false);
   assert.equal(onGithub({ kind: 'pending', url: 'https://github.com/a' }), false);
+  assert.equal(onGithub({ kind: 'fdmath', url: 'https://fdmathpage.com/' }), false);
+  assert.equal(onGithub({ kind: 'notion', url: 'https://example.notion.site/a' }), false);
 });

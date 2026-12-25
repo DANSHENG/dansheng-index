@@ -375,3 +375,38 @@ test('failed frontier pages remain retryable and source configuration changes re
   assert.equal(fresh.stats.resumed, false);
   assert.equal(freshClient.calls[0], first);
 });
+
+test('photos named by a camera or chat app count as scans of the exam folder they are in', async () => {
+  const source = { id: 'sharing', kind: 'github', repo: 'victkk/FDU-Sharing' };
+  const photo = (path, sha) => ({ type: 'blob', path, sha, size: 100 });
+  const { candidates } = await collectSource(source, fixtureClient({ json: githubFixture([
+    photo('有机化学/2023期末试卷/IMG_20230101_1.jpg', 'a'), photo('有机化学/2023期末试卷/微信图片_20230101120000.jpg', 'b'),
+    photo('有机化学/实验/IMG_20230102_1.jpg', 'c'),
+  ]) }));
+  assert.equal(candidates.length, 1);
+  assert.deepEqual(candidates[0].assets.map(asset => asset.blobSha).sort(), ['a', 'b']);
+});
+
+test('sources.json can limit the paths of a repository and name their courses', async () => {
+  const source = { id: 'sharing', kind: 'github', repo: 'victkk/FDU-Sharing', include: '^往年卷/', exclude: '论文', courses: { 'OS\\d\\d': '操作系统', '^往年卷/图论': '集合与图论' } };
+  const { candidates } = await collectSource(source, fixtureClient({ json: githubFixture([
+    { type: 'blob', path: '往年卷/OS18年期末.pdf', sha: 'a', size: 100 },
+    { type: 'blob', path: '往年卷/图论/2014期末.pdf', sha: 'b', size: 100 },
+    { type: 'blob', path: '往年卷/期末论文.pdf', sha: 'c', size: 100 },
+    { type: 'blob', path: '其他/2020期末.pdf', sha: 'd', size: 100 },
+  ]) }));
+  assert.deepEqual(candidates.map(item => item.courseRaw), ['操作系统', '集合与图论']);
+});
+
+test('official calculus pages name the course, and hashed files merge with repository copies', async () => {
+  const url = 'https://math.fudan.edu.cn/gdsx/34377/list.htm';
+  const source = { id: 'calculus', kind: 'html', adapter: 'fudan-calculus', url, hashFiles: true };
+  const html = '<title>高等数学A（上）</title><div class="wp_articlecontent"><table><tr><td><a href="/a.pdf">2008秋季期末试题</a></td><td><a href="/b.pdf">解答</a></td></tr><tr><td><a href="/c.pdf">2009秋季试题</a></td><td><a href="/d.pdf">2009秋季试题答案</a></td></tr></table></div>';
+  const client = fixtureClient({ text: { [url]: html } });
+  client.getBytes = async file => { if (file.endsWith('/d.pdf')) throw new Error('HTTP 500'); return Buffer.from('hello\n'); };
+  const { candidates, stats } = await collectSource(source, client);
+  assert.deepEqual(candidates.map(item => item.title), ['高等数学A上 2008秋季期末试题', '高等数学A上 2008秋季期末试题 解答', '高等数学A上 2009秋季试题', '高等数学A上 2009秋季试题答案']);
+  assert.equal(candidates[0].blobSha, 'ce013625030ba8dba906f756967f9e9ca394464a'); // git hash-object
+  assert.equal(candidates[3].blobSha, undefined);
+  assert.equal(stats.warnings.length, 1);
+});

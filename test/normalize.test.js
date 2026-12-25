@@ -83,9 +83,10 @@ test('actual ICS mid-exam solution filenames are answers rather than extra exam 
 });
 
 test('exam parent directories do not turn homework and slides into exam papers', () => {
-  for (const title of ['Homework 1.pdf', 'Lecture notes.pdf', '期末复习资料.pdf', '期末考试要求.docx', '2025期末情况分析', 'README.md']) {
+  for (const title of ['Homework 1.pdf', 'Lecture 3.pdf', '期末考试要求.docx', '2025期末情况分析', 'README.md']) {
     assert.equal(normalizeCandidate(candidate({ title, path: `Homework & Exam/历年试卷/${title}` })), null, title);
   }
+  assert.equal(normalizeCandidate(candidate({ title: '期末复习资料.pdf', path: '数据结构/历年试卷/期末复习资料.pdf' })).materialType, 'notes');
   assert.equal(normalizeCandidate(candidate({ title: '2009A卷.pdf', path: '大学物理/历年试卷/2009A卷.pdf' })).materialType, 'exam');
 });
 
@@ -224,4 +225,46 @@ test('scan groups retain page assets without exposing non-http links', () => {
   assert.equal(record.mediaType, 'scan_group');
   assert.equal(record.origins[0].assets.length, 1);
   assert.equal(record.origins[0].assets[0].path, '1.jpg');
+});
+
+test('words inside other words do not decide the type', () => {
+  const type = (title, extra) => normalizeCandidate(candidate({ title, path: title, ...extra }))?.materialType;
+  assert.equal(type('2022_模拟电子线路_试卷A.pdf'), 'exam');
+  assert.equal(type('2022解析几何期末.pdf'), 'exam');
+  assert.equal(type('往年试题无答案.doc'), 'exam');
+  assert.equal(type('2022期末试卷（含答案）.pdf'), 'exam');
+  assert.equal(type('2022期末试卷有答案.pdf'), 'exam');
+  assert.equal(type('2023ds_final_answer.pdf'), 'answer');
+  assert.equal(type('2022期末_Solution.pdf'), 'answer');
+  assert.equal(type('思考题.pdf'), undefined);
+  assert.equal(type('期末划重点.pdf'), 'notes');
+  assert.equal(type('期末成绩.docx'), undefined);
+  assert.equal(type('研究生课程试卷（样张）.docx'), undefined);
+});
+
+test('short academic years, entry years and dates give the right year', () => {
+  const year = title => { const record = normalizeCandidate(candidate({ title, path: title })); return [record.year, record.semester]; };
+  assert.deepEqual(year('23-24秋期中.pdf'), [2023, 'autumn']);
+  assert.deepEqual(year('19-20第二学期 期末卷.pdf'), [2020, 'spring']);
+  assert.deepEqual(year('期末试卷 2021-06-A.pdf'), [2021, null]);
+  assert.deepEqual(year('2010年前的真题.docx'), [null, null]);
+});
+
+test('brackets garbled by a wrong encoding are repaired, accents are left alone', () => {
+  const garbled = Buffer.from('（上）', 'utf8').toString('latin1');
+  assert.equal(normalizeCandidate(candidate({ title: `2017高等数学B${garbled}期末.pdf`, courseRaw: '高等数学' })).course, '高等数学B上');
+  assert.equal(normalizeCandidate(candidate({ title: 'Café 2017期末.pdf' })).title, 'Café 2017期末.pdf');
+});
+
+test('only page routes and Notion blocks keep the part after #', () => {
+  const url = pageUrl => normalizeCandidate(candidate({ pageUrl, fileUrl: null })).origins[0].pageUrl;
+  assert.equal(url('https://example.org/#/doc/1'), 'https://example.org/#/doc/1');
+  assert.equal(url(`https://example.org/p#${'a'.repeat(32)}`), `https://example.org/p#${'a'.repeat(32)}`);
+  assert.equal(url('https://example.org/p#top'), 'https://example.org/p');
+});
+
+test('spaces are dropped from Chinese course names only', () => {
+  assert.equal(normalizeCourse('大学 物理 B （上）'), '大学物理B上');
+  assert.equal(normalizeCourse('Python 程序设计'), 'Python程序设计');
+  assert.equal(normalizeCourse('Essay Writing'), 'Essay Writing');
 });

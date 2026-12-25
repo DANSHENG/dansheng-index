@@ -1,9 +1,17 @@
 import { load } from 'cheerio';
+import { NOTES, PAPER } from './words.js';
+import { gitBlobSha } from './archive.js';
+import { collectFdmath } from './fdmath.js';
+import { collectNotion } from './notion.js';
+import { coursePath, findNotes, folderTitle } from './notes.js';
 
-const FILE_EXT = /\.(?:pdf|docx?|png|jpe?g|webp|md|txt|html?)$/i;
-const EXAM_WORD = /期[中末终]|试卷|考卷|真题|回忆|考试|阶段检测|样卷|模拟卷|(?:^|[\s_/-])(?:exams?|mid[_-]?term|finals?)(?:[\s_.(/-]|$)/i;
+const FILE_EXT = /\.(?:pdf|docx?|pptx?|png|jpe?g|webp|md|txt|html?)$/i;
+const EXAM_WORD = new RegExp(`${PAPER}|回忆|考试|阶段检测|样卷|模拟卷|(?:^|[\\s_/-])(?:exams?|mid[_-]?term|finals?)(?:[\\s_.(/-]|$)`, 'i');
+// Names given by a scanner, a camera or a chat app: the folder says what they are.
+const SCAN_NAME = /^(?:(?:(?:page|scan|img)[-_ ]*)?\d+|(?:img|dsc|original|mmexport|微信图片|QQ图片)[-_ ]?\w*\d\w*|[\da-f]{28,40})\.(?:png|jpe?g|webp)$/i;
+const QQ_NAME = /^[\x21-\x60{|}~]{20,}\.(?:png|jpe?g)$/; // no lower-case letters
 const SUPPORT_WORD = /答案|解答|solution|answer/i;
-const GENERIC_DIR = /^(?:notes?|slides?|lectures?|resources?|materials?|figures?|images?|assets?|src|homework|exam_preparations|mid_?term|final|Markdown\s*源码临时目录|答案|解答|真题|试卷|期末试卷|历年期末试卷|考试|资料|课件|讲义|作业|复习|复习资料|参考资料|专业必修|专业选修|计算机科学与技术)$/i;
+const GENERIC_DIR = /^(?:notes?|slides?|lectures?|resources?|materials?|figures?|images?|assets?|src|homework|exam_preparations|mid_?term|final|Markdown\s*源码临时目录|答案|解答|真题|试卷|期末试卷|历年期末试卷|考试|资料|课件|讲义|作业|复习|复习资料|参考资料|专业必修|专业选修|选修课|课程|courses|pdfs|计算机科学与技术)$/i;
 
 function compact(value) {
   return String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -46,7 +54,17 @@ function githubCourse(repo, path) {
     .replace(/[-_](?:COMP|MATH|STAT|CS)\d.*$/i, '');
 }
 
-function scanGroups(tree, source, repo, commit) {
+/** What sources.json says about this repository: which paths to read, and the course of a path whose folders do not name it. */
+function pathRules(source) {
+  const [include, exclude] = [source.include, source.exclude].map(pattern => pattern && new RegExp(pattern, 'i'));
+  const courses = Object.entries(source.courses || {}).map(([pattern, course]) => [new RegExp(pattern, 'i'), course]);
+  return {
+    reads: path => (!include || include.test(path)) && !exclude?.test(path),
+    course: path => source.course || courses.find(([pattern]) => pattern.test(path))?.[1],
+  };
+}
+
+function scanGroups(tree, rules, source, repo, commit) {
   const groups = new Map();
   const members = new Set();
   for (const entry of tree) {
@@ -54,7 +72,7 @@ function scanGroups(tree, source, repo, commit) {
     const parts = entry.path.split('/');
     const basename = parts.pop();
     const parent = parts.join('/');
-    if (!/^(?:(?:page|scan|img)[-_ ]*)?\d+\.(?:png|jpe?g|webp)$/i.test(basename) || !EXAM_WORD.test(parent)) continue;
+    if (!(SCAN_NAME.test(basename) || QQ_NAME.test(basename)) || !EXAM_WORD.test(parent)) continue;
     if (parts.some(part => /(?:\.assets$|^(?:figures?|images?|assets?)$)/i.test(part))) continue;
     const lastStudyFolder = parts.findLastIndex(part => /笔记|课件|讲义|(?:^|[-_ ])(?:notes?|lectures?|slides?)(?:$|[-_ ])/i.test(part));
     const lastPaperFolder = parts.findLastIndex(part => /真题|试卷|考卷|模拟卷|样卷|阶段检测|期[中末](?:考试|真题)|^(?:期中|期末|考试|exams?|finals?|mid[_-]?term)$/i.test(part));
@@ -65,7 +83,7 @@ function scanGroups(tree, source, repo, commit) {
   }
   const candidates = [...groups].map(([path, entries]) => {
     entries.sort((a, b) => a.path.localeCompare(b.path, 'en', { numeric: true }));
-    const courseRaw = source.course || githubCourse(repo, `${path}/page.jpg`);
+    const courseRaw = rules.course(`${path}/`) || githubCourse(repo, `${path}/page.jpg`);
     return {
       sourceId: source.id,
       title: `${courseRaw} ${path.split('/').at(-1)}（扫描图组，完整性待核实）`.trim(),
@@ -165,11 +183,14 @@ async function collectGithub(source, client) {
   const stats = { repo, requestedRepo, canonicalRepo: repo, branch, commit, warnings: [] };
   const tree = await readCompleteTree(repo, treeSha, client, stats);
   stats.filesSeen = tree.filter((entry) => entry.type === 'blob').length;
-  const scans = scanGroups(tree, source, repo, commit);
-  const candidates = tree.filter(entry => isExamFile(entry) && !scans.members.has(entry.path)).map((entry) => ({
+  const rules = pathRules(source);
+  const files = tree.filter(entry => rules.reads(entry.path));
+  const scans = scanGroups(files, rules, source, repo, commit);
+  const notes = findNotes(files.filter(entry => !scans.members.has(entry.path)), source.notes);
+  const fileCandidate = (entry, courseRaw) => ({
     sourceId: source.id,
     title: entry.path.split('/').at(-1),
-    courseRaw: source.course || githubCourse(repo, entry.path) || courseFromTitle(entry.path.split('/').at(-1)),
+    courseRaw: courseRaw || courseFromTitle(entry.path.split('/').at(-1)),
     pageUrl: `https://github.com/${repo}/blob/${commit}/${encodePath(entry.path)}`,
     fileUrl: `https://raw.githubusercontent.com/${repo}/${commit}/${encodePath(entry.path)}`,
     path: entry.path,
@@ -177,8 +198,22 @@ async function collectGithub(source, client) {
     commit,
     size: entry.size,
     context: entry.path,
-  }));
+  });
+  const candidates = files.filter(entry => isExamFile(entry) && !scans.members.has(entry.path) && !notes.members.has(entry.path))
+    .map(entry => fileCandidate(entry, rules.course(entry.path) || githubCourse(repo, entry.path)));
   candidates.push(...scans.candidates);
+  for (const item of notes.found) {
+    const { entry, folder, count } = item;
+    const courseRaw = rules.course(entry ? entry.path : `${folder}/`) || githubCourse(repo, coursePath(item));
+    if (entry) candidates.push({ ...fileCandidate(entry, courseRaw), materialHint: 'notes' });
+    else candidates.push({
+      sourceId: source.id, title: folderTitle(folder, count), courseRaw: courseRaw || courseFromTitle(folder), path: folder, context: folder,
+      // The newest state of the folder. Git gives equal folders one identity, so copies merge.
+      pageUrl: `https://github.com/${repo}/tree/${branch}/${encodePath(folder)}`,
+      blobSha: tree.find(node => node.type === 'tree' && node.path === folder)?.sha, materialHint: 'notes',
+    });
+  }
+  stats.notes = notes.found.length;
   stats.scanGroups = scans.candidates.length;
   stats.scanPages = scans.members.size;
   let discovered = [];
@@ -206,8 +241,9 @@ function issueAttachments(body, issue, source, pageUrl) {
     let filename;
     try { filename = decodeURIComponent(parsed.pathname.split('/').at(-1)); } catch { filename = parsed.pathname.split('/').at(-1); }
     const label = compact(match[1]) || filename;
-    const title = EXAM_WORD.test(label) ? label : `${compact(issue.title)} ${label}`;
-    if (!EXAM_WORD.test(title) && !/test paper|examination/i.test(title)) continue;
+    const noted = new RegExp(NOTES, 'i');
+    const title = EXAM_WORD.test(label) || noted.test(label) ? label : `${compact(issue.title)} ${label}`;
+    if (!EXAM_WORD.test(title) && !noted.test(title) && !/test paper|examination/i.test(title)) continue;
     const teacher = title.match(/[（(]([^（）()\d]{2,4})老师[）)]/)?.[1];
     found.set(fileUrl, {
       sourceId: source.id, title, courseRaw: source.course || courseFromTitle(title), pageUrl, fileUrl,
@@ -280,10 +316,11 @@ function attachments($, source, pageUrl) {
     if (!fileUrl || !/\.(?:pdf|docx?)(?:\?|$)/i.test(fileUrl)) return;
     const row = compact(anchor.closest('tr').text());
     const label = compact(anchor.text()) || decodeURIComponent(new URL(fileUrl).pathname.split('/').at(-1));
-    const isAnalysis = source.adapter === 'fudan-math';
-    const courseRaw = isAnalysis ? (row.match(/数学分析\s*(?:III|II|I|Ⅲ|Ⅱ|Ⅰ|[一二三])/i)?.[0] || '数学分析') : '高等代数';
+    const courseRaw = source.adapter === 'fudan-math' ? (row.match(/数学分析\s*(?:III|II|I|Ⅲ|Ⅱ|Ⅰ|[一二三])/i)?.[0] || '数学分析')
+      : source.adapter === 'fudan-calculus' ? compact($('title').text()).replace(/[（）()]/g, '') : '高等代数';
     const paperLabel = compact(anchor.closest('tr').find('a').first().text());
-    const title = `${courseRaw} ${SUPPORT_WORD.test(label) && paperLabel ? `${paperLabel} ` : ''}${label}`;
+    // 「解答」 needs the name of the paper beside it, 「2008春季试题答案」 does not.
+    const title = `${courseRaw} ${SUPPORT_WORD.test(label) && paperLabel && !new RegExp(PAPER).test(label) ? `${paperLabel} ` : ''}${label}`;
     result.push({
       sourceId: source.id, title, courseRaw, pageUrl, fileUrl,
       context: `${courseRaw} ${label}`,
@@ -300,7 +337,7 @@ function articleCandidate($, source, pageUrl) {
     return [{ sourceId: source.id, title, courseRaw: courseFromTitle(title), pageUrl, context: title, materialHint: 'exam' }];
   }
   if (source.adapter === 'torsor') {
-    if (!/高等代数|高代/.test(title) || !EXAM_WORD.test(title) || /情况分析|成绩分析|考试情况/.test(title)) return [];
+    if (!/高等代数|高代/.test(title) || !EXAM_WORD.test(title) || /情况分析|成绩分析|考试情况|命题的?若干经验|前几名|竞赛/.test(title)) return [];
     return [{ sourceId: source.id, title, courseRaw: courseFromTitle(title, '高等代数'), pageUrl, context: title, materialHint: 'partial' }];
   }
   return [];
@@ -423,6 +460,14 @@ async function collectHtml(source, client, options) {
     });
   }
   if (!stats.pagesSucceeded && firstError && !saved && candidates.size === 0) throw firstError;
+  // Many repositories hold copies of these files; only the content shows it.
+  if (source.hashFiles) for (const item of candidates.values()) {
+    if (!item.fileUrl || item.blobSha) continue;
+    try {
+      const bytes = await client.getBytes(item.fileUrl);
+      Object.assign(item, { blobSha: gitBlobSha(bytes), size: bytes.length });
+    } catch (error) { stats.warnings.push(`${item.fileUrl}: ${error.message}`); }
+  }
   const pending = [...new Map([...queue, ...failed].filter(item => !visited.has(item.url)).map(item => [item.url, item])).values()];
   stats.pageLimitReached = stats.pagesSeen >= maxPages && queue.some((item) => !visited.has(item.url));
   if (stats.pageLimitReached) stats.warnings.push(`Page limit reached (${maxPages}); source traversal is incomplete.`);
@@ -438,6 +483,13 @@ async function collectHtml(source, client, options) {
 
 export async function collectSource(source, client, options = {}) {
   if (source.kind === 'pending') return { candidates: [], discovered: [], stats: { pending: true, reason: source.reason || 'Dynamic source awaiting a verified adapter.' } };
+  // A site or repository that is one material as a whole.
+  if (source.kind === 'page') return {
+    candidates: [{ sourceId: source.id, title: source.title || source.label, courseRaw: source.course, pageUrl: source.url, materialHint: 'notes' }],
+    discovered: [], stats: { candidateCount: 1, warnings: [] },
+  };
+  if (source.kind === 'fdmath') return collectFdmath(source, client);
+  if (source.kind === 'notion') return collectNotion(source, client);
   if (source.kind === 'github-issues') return collectGithubIssues(source, client);
   if (source.kind === 'github' || (source.kind === 'discovery' && source.repo)) return collectGithub(source, client);
   if (source.kind === 'html' || source.kind === 'discovery') return collectHtml(source, client, options);

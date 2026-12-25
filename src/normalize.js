@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { NOTES, PAPER, QUESTIONS } from './words.js';
 
 const teacherNames = new Map(Object.entries({
   '冯辉': 'fh', '杨帆': 'yf', '胡光喜': 'hgx', '陆明': 'lm',
@@ -18,17 +19,23 @@ const knownInitials = new Set((
 const courseAliases = new Map(Object.entries({
   '数分A': '数学分析A', '数分B': '数学分析B',
   '高数A': '高等数学A', '高数B': '高等数学B', '高数C': '高等数学C',
-  '高代': '高等代数', '线代': '线性代数', '复变': '复变函数',
+  '高代': '高等代数', '线代': '线性代数', '复变': '复变函数', '概率论和数理统计': '概率论与数理统计',
   '大物': '大学物理', '普化A上': '普通化学A上', '普化A下': '普通化学A下',
   '毛概': '毛泽东思想和中国特色社会主义理论体系概论', '毛泽东思想概论': '毛泽东思想和中国特色社会主义理论体系概论',
   '习概': '习近平新时代中国特色社会主义思想概论', '近代史纲要': '中国近现代史纲要', '马原': '马克思主义基本原理',
   'python程序设计': 'Python程序设计', 'FET': '复旦大学英语水平测试(FET)',
   '统计学基础I数理统计': '统计学基础I:数理统计',
   '统计学基础II回归分析': '统计学基础II:回归分析',
+  '楼分析': '数学分析(楼分析)', // what students call one 数学分析 course
   'ICS': '计算机系统基础(ICS)', '计算机系统基础': '计算机系统基础(ICS)',
 }));
 
-const plain = (value) => String(value ?? '').normalize('NFKC').trim();
+// UTF-8 punctuation once read as Latin-1: 「ï¼\x88上ï¼\x89」 is 「（上）」.
+const repair = (value) => value.replace(/[\u00c2-\u00f4][\u0080-\u00bf]+/g, (run) => {
+  const text = Buffer.from(run, 'latin1').toString('utf8');
+  return text.includes('\ufffd') ? run : text;
+});
+const plain = (value) => repair(String(value ?? '')).normalize('NFKC').trim();
 const digest = (value) => createHash('sha256').update(value).digest('hex').slice(0, 20);
 const unique = (values) => [...new Set(values)];
 
@@ -36,7 +43,7 @@ export function normalizeCourse(value) {
   let name = plain(value)
     .replace(/^\d+[.\s、]+/, '')
     .replace(/[-_\s]+(?:COMP|MATH|STAT|PHYS|CS|GEEC)\d{3,}(?:\.\d+)?(?:\b.*)?$/i, '')
-    .replace(/[\s　]+/g, '')
+    .replace(/(?<![a-z])\s+|\s+(?![a-z])/gi, '') // 「Essay Writing」 keeps its space
     .replace(/\(([上下])\)/g, '$1')
     .replace(/^大物/, '大学物理')
     .replace(/^高数/, '高等数学')
@@ -68,20 +75,26 @@ function classify(candidate, title) {
   const hint = candidate.materialHint;
   const path = plain(candidate.path);
   const parents = path.split(/[\\/]/).slice(0, -1).join('/');
-  const examWord = /(试卷|真题|试题|考题|考试题|期中|期末|midterm|final|\bexams?\b)/i;
-  const parentExam = /(历年(?:试卷|真题)|期[中末](?:试卷|试题)|(?:^|\/)(?:真题|试卷|试题|exams?)(?:\/|$))/i.test(parents);
-  const studyOnly = /(笔记|课件|讲义|考点|知识点|课程介绍|成绩分析|情况分析|考试安排|考试要求|评分标准|作业|实验报告|\b(?:notes?|slides?|syllabus|homework|labs?|lecture|project|readme|cheatsheet)\b)/i;
-  const explicitQuestions = /(试卷|真题|试题|考题|回忆|样题|模拟卷|exam(?:ination)?\s*(?:paper|questions?))/i.test(title);
-  if (studyOnly.test(title) && !explicitQuestions) return null;
-  if (/(复习|总结|review)/i.test(title) && !explicitQuestions) return null;
+  const examWord = new RegExp(`${PAPER}|midterm|final|\\bexams?\\b`, 'i');
+  const parentExam = /([历往]年(?:试卷|真题|试题|考题|题|卷)|期[中末](?:试卷|试题)|(?:^|\/)(?:真题|试卷|试题|exams?)(?:\/|$))/i.test(parents);
+  const other = /(课件|教学大纲|课程介绍|成绩|情况分析|考试安排|考试要求|评分标准|作业|实验报告|\b(?:slides?|syllabus|homework|labs?|lecture|project|readme)\b)/i;
+  const explicitQuestions = new RegExp(`${QUESTIONS}|回忆|样题|模拟卷|exam(?:ination)?\\s*(?:paper|questions?)`, 'i').test(title);
   if (/(考研|自主招生|高考|入学教育|入学测试|安全测试)/.test(title + ' ' + candidate.courseRaw)) return null;
   // Program input and output of a machine test, not its questions.
   if (/_(?:input|output)$/i.test(title)) return null;
+  // The blank form that a paper has to follow.
+  if (/样张/.test(title) && !/答案/.test(title)) return null;
+  if (hint === 'notes') return 'notes';
+  if (!explicitQuestions) {
+    if (other.test(title) && !/笔记|复习|知识点|攻略/.test(title)) return null;
+    if (new RegExp(NOTES, 'i').test(title)) return 'notes';
+  }
   if (hint === 'partial' || /(第[一二三四五六七八九十百\d]+题|单题|部分试题)/.test(title)) return 'partial';
-  const answer = /(答案|解答|题解|解析|解法|\banswers?\b|\bsolutions?\b|(?:^|[._\s-])sol(?:$|[._\s-]))/i.test(title);
-  const combined = /((?:试卷|试题|真题|期中|期末|回忆版|卷)[与及和暨+&]+(?:参考)?答案|含(?:参考)?答案|with\s+(?:answers?|solutions?))/i.test(title);
-  if (!combined && (hint === 'answer' || (answer && (examWord.test(title) || parentExam || /(?:19|20)\d{2}/.test(title))))) return 'answer';
-  if (/(模拟|样卷|样题|mock|sample\s*(?:exam|paper|test)|practice\s*(?:exam|test))/i.test(title) || hint === 'mock') return 'mock';
+  // 解析几何, 解析数论 and 数值解法 are courses; 「无答案」 is a paper.
+  const answer = /((?<![无無])答案|解答|题解|解析(?!几何|数论|函数)|(?<!数值)解法|(?<![a-z])(?:answers?|solutions?|ans|sol)(?![a-z]))/i.test(title);
+  const combined = /((?:试卷|试题|真题|期中|期末|回忆版|卷)[与及和暨+&]+(?:参考)?答案|[含带附有](?:参考)?答案|with\s+(?:answers?|solutions?))/i.test(title);
+  if (!combined && (hint === 'answer' || (answer && (examWord.test(title) || parentExam || /(?:19|20)\d{2}|[AB]\s*卷/i.test(title))))) return 'answer';
+  if (/(模拟(?!电子|电路|集成)|样卷|样题|mock|sample\s*(?:exam|paper|test)|practice\s*(?:exam|test))/i.test(title) || hint === 'mock') return 'mock';
   if (/(回忆|recollection|recalled)/i.test(title) || hint === 'recollection') return 'recollection';
   if (examWord.test(title) || hint === 'exam') return 'exam';
   if (parentExam && /((?:19|20)\d{2}|[AB]卷|答案|解答)/i.test(title)) return answer ? 'answer' : 'exam';
@@ -96,11 +109,11 @@ function extractDate(title) {
   // 「2008级」 is the year those students entered, not the year of the exam.
   title = title.replace(/(?<!\d)(?:(?:19|20)\d{2}|\d{2})\s*级/g, '');
   const result = { academicYear: null, year: null, semester: null };
-  if (/(第二学期|春|spring)/i.test(title)) result.semester = 'spring';
-  else if (/(第一学期|秋|autumn|fall)/i.test(title)) result.semester = 'autumn';
+  if (/(第二学期|春|spring|semester\s*2)/i.test(title)) result.semester = 'spring';
+  else if (/(第一学期|秋|autumn|fall|semester\s*1)/i.test(title)) result.semester = 'autumn';
   else if (/(夏|summer)/i.test(title)) result.semester = 'summer';
   const span = title.match(/((?:19|20)\d{2})\s*[-~—–至/]{1,2}\s*((?:19|20)?\d{2})(?!\d)/);
-  const shortSpan = !span && title.match(/(?:^|[^\d])(\d{2})\s*[-~—–/]\s*(\d{2})\s*(?:学年|年|期中|期末)/);
+  const shortSpan = !span && title.match(/(?:^|[^\d])(\d{2})\s*[-~—–/]\s*(\d{2})\s*(?:学年|年|春|秋|夏|第[一二]|期中|期末)/);
   if (span || shortSpan) {
     const match = span || shortSpan;
     const start = match[1].length === 2 ? 2000 + Number(match[1]) : Number(match[1]);
@@ -108,10 +121,10 @@ function extractDate(title) {
     if (end === start + 1) {
       result.academicYear = `${start}-${end}`;
       result.year = result.semester === 'spring' || result.semester === 'summer' ? end : start;
-    }
+    } else if (span && match[2].length === 2 && Number(match[2]) <= 12) result.year = start; // a date: 2021-06
     return result;
   }
-  const years = unique([...title.matchAll(/(?<!\d)(?:19|20)\d{2}(?!\d)/g)].map((m) => Number(m[0])));
+  const years = unique([...title.matchAll(/(?<!\d)(?:19|20)\d{2}(?!\d|年前)/g)].map((m) => Number(m[0])));
   if (years.length === 1) result.year = years[0];
   else if (years.length === 0) {
     const short = title.match(/(?:^|[^\d])(\d{2})\s*(?:春|秋|夏|spring|fall|autumn|年)/i)
@@ -158,7 +171,8 @@ function canonicalUrl(value) {
   try {
     const url = new URL(value);
     if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) return null;
-    url.hash = '';
+    // Routes of a one-page site and Notion block anchors tell materials apart; other anchors do not.
+    if (!/^#(?:!?\/|[\da-f]{32}$)/.test(url.hash)) url.hash = '';
     for (const key of [...url.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$|pvs$)/i.test(key)) url.searchParams.delete(key);
     url.searchParams.sort();
     return url.toString();
@@ -209,7 +223,7 @@ export function normalizeCandidate(candidate) {
   if (!title) return null;
   if (title.startsWith('~$')) return null; // Word's lock file, uploaded by mistake.
   if (/\.(?:js|ts|tsx|jsx|css|json|lock|yaml|yml|py|c|cpp|h|java|class|exe|zip|rar|7z|mp4|mp3)$/i.test(title)) return null;
-  const titleText = title.replace(/\.(?:pdf|docx?|md|txt|html?|rtf|png|jpe?g|gif|webp|tiff?)$/i, '');
+  const titleText = title.replace(/\.(?:pdf|docx?|pptx?|md|txt|html?|rtf|png|jpe?g|gif|webp|tiff?)$/i, '');
   const materialType = classify(candidate, titleText);
   if (!materialType) return null;
   const course = courseFor(candidate, titleText);
@@ -226,6 +240,7 @@ export function normalizeCandidate(candidate) {
     commit: candidate.commit ?? null,
     size: Number.isFinite(candidate.size) ? candidate.size : null,
     access: { status: 'unchecked' },
+    ...(candidate.checkUrl ? { checkUrl: canonicalUrl(candidate.checkUrl) } : {}),
     ...(candidate.archiveUrl ? { archiveUrl: canonicalUrl(candidate.archiveUrl), archiveEntry: candidate.archiveEntry ?? null, contentSha256: candidate.contentSha256 ?? null, archiveStatus: candidate.archiveStatus ?? null } : {}),
     ...(candidate.assets ? { assets: candidate.assets.map(asset => ({ ...asset, url: canonicalUrl(asset.url) })).filter(asset => asset.url), mediaType: candidate.mediaType || 'scan_group' } : {}),
   };
@@ -272,7 +287,7 @@ export function mergeRecords(input) {
   });
   return [...groups.values()].map((group) => {
     const ranked = [...group].sort((a, b) => {
-      const score = (r) => r.teacherNames.length * 3 + r.teacherInitials.length + Number(r.year !== null) + Number(r.examType !== 'unknown');
+      const score = (r) => (r.course === '未确定课程' ? -10 : 0) + r.teacherNames.length * 3 + r.teacherInitials.length + Number(r.year !== null) + Number(r.examType !== 'unknown');
       return score(b) - score(a) || a.title.localeCompare(b.title, 'zh-CN') || a.id.localeCompare(b.id);
     });
     const best = ranked[0];

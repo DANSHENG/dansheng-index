@@ -93,9 +93,14 @@ test('archive byte, entry, decompression limits and CRC failures reject the arch
   await assert.rejects(collectArchive(source, clientFor(makeZip([{ name: '2025期末.pdf', data: 'x'.repeat(10000), deflate: true }])), { archiveLimits: { maxRatio: 2 } }), /ratio/);
 });
 
-test('numbered scan members are fragments and ordinary notes remain out of the exam index', async () => {
-  const result = await collectArchive(source, clientFor(makeZip([{ name: '2025期末/1.png', data: 'fake-image' }, { name: 'notes.md', data: 'notes' }])));
+test('numbered scan members are fragments, notes are notes and other files stay out', async () => {
+  const result = await collectArchive(source, clientFor(makeZip([{ name: '2025期末/1.png', data: 'fake-image' }, { name: 'notes.md', data: 'notes' }, { name: '作业.pdf', data: 'homework' }])));
   const records = result.candidates.map(normalizeCandidate).filter(Boolean);
-  assert.equal(records.length, 1);
-  assert.equal(records[0].materialType, 'partial');
+  assert.deepEqual(records.map(record => record.materialType), ['partial', 'notes']);
+});
+
+test('a large homework file does not hide the papers beside it', async () => {
+  const buffer = makeZip([{ name: '作业.pdf', data: 'x'.repeat(200) }, { name: '2025期末.pdf', data: 'paper' }]);
+  const result = await collectArchive({ ...source, label: '数据结构' }, clientFor(buffer), { archiveLimits: { maxEntryBytes: 100 } });
+  assert.deepEqual(result.candidates.map(item => item.title), ['2025期末.pdf']);
 });
