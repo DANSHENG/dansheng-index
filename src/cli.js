@@ -177,6 +177,7 @@ export function verificationQueue(records, sourceIds) {
   const groups = new Map();
   const seen = new Set();
   for (const r of records) for (const o of r.origins) {
+    if (o.login) continue; // cannot be opened, and is not asked for, without an account
     if (sourceIds && !sourceIds.includes(o.sourceId)) continue;
     const key = accessUrl(o);
     if (!safeHttpUrl(key) || seen.has(key)) continue;

@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { load } from 'cheerio';
 import { PAPER, materialOf } from './words.js';
 import { gitBlobSha } from './archive.js';
@@ -504,6 +505,16 @@ async function collectHtml(source, client, options) {
   return { candidates: [...candidates.values()], discovered: [...discovered.values()], stats, nextState };
 }
 
+/** Links written down by hand in this repository, for a site that programs may not read. */
+async function collectList(source) {
+  if (!/^lists\/[\w-]+\.json$/.test(source.items || '')) throw new Error('items must name a file in lists/');
+  const items = JSON.parse(await readFile(new URL(`../${source.items}`, import.meta.url), 'utf8'));
+  const candidates = items.map(({ title, course, url, type, teacher }) => ({
+    sourceId: source.id, title, courseRaw: course, pageUrl: url, materialType: type, teacherRaw: teacher, login: source.login,
+  }));
+  return { candidates, discovered: [], stats: { candidateCount: candidates.length, warnings: [] } };
+}
+
 export async function collectSource(source, client, options = {}) {
   if (source.kind === 'pending') return { candidates: [], discovered: [], stats: { pending: true, reason: source.reason || 'Dynamic source awaiting a verified adapter.' } };
   // A site or repository that is one material as a whole.
@@ -511,6 +522,7 @@ export async function collectSource(source, client, options = {}) {
     candidates: [{ sourceId: source.id, title: source.title || source.label, courseRaw: source.course, pageUrl: source.url, materialHint: source.type || 'notes' }],
     discovered: [], stats: { candidateCount: 1, warnings: [] },
   };
+  if (source.kind === 'list') return collectList(source);
   if (source.kind === 'fdmath') return collectFdmath(source, client);
   if (source.kind === 'notion') return collectNotion(source, client);
   if (source.kind === 'github-issues') return collectGithubIssues(source, client);

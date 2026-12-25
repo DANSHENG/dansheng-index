@@ -33,7 +33,7 @@
 | `exam` | `midterm` 期中、`final` 期末，看不出来就没有 |
 | `kind` | `exam` 试卷、`answer` 答案、`recollection` 回忆题、`mock` 模拟卷、`partial` 片段、`notes` 笔记、复习资料和攻略、`homework` 作业和习题、`lab` 实验和课程项目、`slides` 课件。以后还可能增加 |
 | `teachers`、`initials` | 文件名或来源页里写明的教师姓名或缩写，不推断 |
-| `links` | 同一份文件的各个出处，有直链的在前。`page` 是来源页，`file` 是文件直链；`archive` 是压缩包，`entry` 是包内路径；`scans` 是逐页的扫描图 |
+| `links` | 同一份文件的各个出处，有直链的在前。`page` 是来源页，`file` 是文件直链；`archive` 是压缩包，`entry` 是包内路径；`scans` 是逐页的扫描图；`login` 是打开它需要登录的网站，没有就不用登录 |
 
 可能增加新字段；含义要变时另开 `v2`，`v1` 保留。
 
@@ -81,7 +81,9 @@ npm run build                       # 生成 dist/
 
 ZIP 用 `"kind": "archive"`，`url` 写直链，`pageUrl` 写来源页。网页来源加 `"hashFiles": true` 会下载文件算一次指纹（不保存），和 GitHub 上相同的文件合并成一条。
 
-只收公开、不用登录就能看的来源。来源写着「不得转载」的也可以收，因为这里只放链接；作者不希望被链接的不收。网页来源遵守 robots.txt，要写明 `allowedHosts` 和 `pathPrefixes`。别人从树洞转到公开网页上的内容可以收；树洞、旦课本身要登录，读不到，也不去绕过。
+只收公开、不用登录就能看的来源，日月光华 BBS 除外（见下）。来源写着「不得转载」的也可以收，因为这里只放链接；作者不希望被链接的不收。网页来源遵守 robots.txt，要写明 `allowedHosts` 和 `pathPrefixes`。别人从树洞转到公开网页上的内容可以收；树洞、旦课本身要登录，读不到，也不去绕过。
+
+日月光华课务版的帖子要登录才能看正文，所以条目标明「需登录日月光华」。它的 robots.txt 不允许程序抓取，因此用 `"kind": "list"`：条目手工整理在 `lists/` 的一个 JSON 文件里，每条写 `title`、`course`、`url`、`type`，可以加 `teacher`，来源里写 `items`（文件路径）和 `login`（网站名）。更新和检查链接时都不访问 BBS。清单只写课程、老师和链接，不抄题目，不写发帖人。
 
 ## 许可
 

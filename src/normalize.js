@@ -106,8 +106,8 @@ function classify(candidate, title) {
 }
 
 function extractDate(title) {
-  // Download timestamps and published passwords are not evidence of the exam year.
-  title = title.replace(/\((?:密码|提取码|下载密码)[^)]*\)/g, '')
+  // Download and posting times and published passwords are not evidence of the exam year.
+  title = title.replace(/\((?:密码|提取码|下载密码)[^)]*\)|\([^()]*发帖\)/g, '')
     .replace(/(?:文档提取|下载时间|下载日期|上传时间|上传日期)\s*[:：]?\s*(?:19|20)\d{2}.*$/, '')
     .replace(/[-_ ](?:19|20)\d{6}(?:[-_ ]\d{6})?(?:\(\d+\))?$/, '');
   // 「2008级」 is the year those students entered, not the year of the exam.
@@ -229,7 +229,7 @@ export function normalizeCandidate(candidate) {
   if (title.startsWith('~$')) return null; // Word's lock file, uploaded by mistake.
   if (/\.(?:js|ts|tsx|jsx|css|json|lock|yaml|yml|py|c|cpp|h|java|class|exe|zip|rar|7z|mp4|mp3)$/i.test(title)) return null;
   const titleText = title.replace(/\.(?:pdf|docx?|pptx?|md|txt|html?|rtf|png|jpe?g|gif|webp|tiff?)$/i, '');
-  const materialType = classify(candidate, titleText);
+  const materialType = candidate.materialType ?? classify(candidate, titleText);
   if (!materialType) return null;
   const course = courseFor(candidate, titleText);
   const date = extractDate(titleText);
@@ -245,6 +245,7 @@ export function normalizeCandidate(candidate) {
     commit: candidate.commit ?? null,
     size: Number.isFinite(candidate.size) ? candidate.size : null,
     access: { status: 'unchecked' },
+    ...(candidate.login ? { login: candidate.login } : {}),
     ...(candidate.checkUrl ? { checkUrl: canonicalUrl(candidate.checkUrl) } : {}),
     ...(candidate.archiveUrl ? { archiveUrl: canonicalUrl(candidate.archiveUrl), archiveEntry: candidate.archiveEntry ?? null, contentSha256: candidate.contentSha256 ?? null, archiveStatus: candidate.archiveStatus ?? null } : {}),
     ...(candidate.assets ? { assets: candidate.assets.map(asset => ({ ...asset, url: canonicalUrl(asset.url) })).filter(asset => asset.url), mediaType: candidate.mediaType || 'scan_group' } : {}),

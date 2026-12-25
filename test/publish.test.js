@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { buildFeed } from '../src/publish.js';
 import { normalizeCandidate } from '../src/normalize.js';
 import { MATERIAL_KINDS } from '../src/words.js';
-import { onGithub } from '../src/cli.js';
+import { onGithub, verificationQueue } from '../src/cli.js';
 import { KIND, courses, details, find, fold, inOrder } from '../site/search.js';
 
 const origin = (extra = {}) => ({ sourceId: 'a', pageUrl: 'https://example.org/p', fileUrl: 'https://example.org/2022.pdf', path: '2022.pdf', size: 2_500_000, access: { status: 'unchecked' }, ...extra });
@@ -35,6 +35,17 @@ test('scans and archive members say how to open them', () => {
   assert.equal(a.links[0].scans.length, 2);
   assert.match(details(a), /扫描件 2 页/);
   assert.deepEqual([b.links[0].archive, b.links[0].entry, b.links[0].format], ['https://example.org/a.zip', '期末/2022.docx', 'docx']);
+});
+
+test('a post that needs an account says so and is not checked; blog pages are https', () => {
+  const post = normalizeCandidate({ sourceId: 'a', title: '精华区考题（40 篇，2006 到 2007 年发帖）', courseRaw: '毛概', pageUrl: 'https://bbs.fudan.edu.cn/bbs/con?bid=220&f=1', materialType: 'recollection', teacherRaw: '陈果', login: '日月光华' });
+  const blog = record({ origins: [origin({ pageUrl: 'http://www.cnblogs.com/torsor/p/1.html', fileUrl: null, path: null })] });
+  const feed = buildFeed(dataset(post, blog));
+  assert.equal(feed.exams[0].links[0].login, '日月光华');
+  assert.equal(feed.exams[0].year, undefined); // when it was posted is not when the exam was
+  assert.equal(details(feed.exams[0]), '年份不详 · 回忆题 · 陈果 · 需登录日月光华');
+  assert.equal(feed.exams[1].links[0].page, 'https://www.cnblogs.com/torsor/p/1.html');
+  assert.deepEqual(verificationQueue([post, blog]).map(o => o.sourceId + o.pageUrl), ['ahttp://www.cnblogs.com/torsor/p/1.html']);
 });
 
 test('search takes short names, teachers, years and filters', () => {
