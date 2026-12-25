@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>投稿 · 复旦往年题索引</title>
+<meta name="description" content="写下考题回忆，或者交试卷、笔记和链接。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E419C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="submit.js"></script>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="./"><svg viewBox="34 13 132 140" aria-hidden="true"><path class="up" d="M54 74 L54 46 C54 32.4 63.6 24 78 24 L122 24 C136.4 24 146 32.4 146 46 L146 74 L130 82 L116 68 L100 82 L84 68 L70 82 Z"/><path class="lo" d="M54 84 L70 92 L84 78 L100 92 L116 78 L130 92 L146 84 C146 118 128 142 100 142 C72 142 54 118 54 84 Z"/><ellipse class="ey" cx="82" cy="46" rx="7" ry="10"/><ellipse class="ey" cx="118" cy="46" rx="7" ry="10"/></svg>往年题索引</a>
+  <a class="quiet" href="https://github.com/DANSHENG/dansheng-index/issues?q=label%3A%E6%8A%95%E7%A8%BF">大家的投稿</a>
+</header>
+
+<main class="wrap">
+  <h1>投稿</h1>
+  <p class="lead">写下还记得的考题，或者交试卷、笔记和公开链接。提交要用 GitHub 账号，审核后收录。</p>
+
+  <form id="draft">
+    <div class="fields">
+      <label class="wide">课程<input id="course" list="courses" maxlength="60" autocomplete="off" placeholder="如 线性代数" required></label>
+      <label>类型<select id="kind"></select></label>
+      <label>考试<select id="exam"><option value="">不是考试</option><option>期中</option><option>期末</option></select></label>
+      <label>年份<input id="year" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="如 2025"></label>
+      <label>学期<select id="semester"><option value="">不清楚</option><option>秋</option><option>春</option><option>暑期</option></select></label>
+      <label>教师（可不填）<input id="teacher" maxlength="40" autocomplete="off"></label>
+    </div>
+    <datalist id="courses"></datalist>
+
+    <section class="editor" aria-label="正文">
+      <div class="bar">
+        <div class="tools" id="tools" role="toolbar" aria-label="格式"></div>
+        <button type="button" id="view" aria-pressed="false">预览</button>
+      </div>
+      <textarea id="content" aria-label="正文" rows="14" placeholder="支持 Markdown 和 $公式$。草稿自动存在这台设备上。"></textarea>
+      <div id="preview" class="preview" hidden></div>
+      <div class="bar quiet"><span id="count"></span><button type="button" id="template">插入回忆题模板</button></div>
+    </section>
+
+    <label class="block">公开链接（资料已经在网上时填）<input id="link" type="url" maxlength="500" autocomplete="off" placeholder="https://"></label>
+
+    <div class="block">
+      <label for="files">附件</label>
+      <input id="files" type="file" multiple accept=".pdf,.docx,.pptx,.xlsx,.zip,.png,.jpg,.jpeg,.md,.txt">
+      <p class="quiet">在这里选，先查索引里有没有同一份，不会上传。提交时在打开的 GitHub 页面里再拖进去，每个最大 25 MB。</p>
+      <ul id="checked" class="notes"></ul>
+    </div>
+
+    <section aria-live="polite">
+      <ul id="problems" class="notes"></ul>
+      <div id="near"></div>
+    </section>
+
+    <div class="row">
+      <button type="submit" class="main">去 GitHub 提交</button>
+      <button type="button" id="copy">复制正文</button>
+      <button type="button" id="clear">清空草稿</button>
+    </div>
+    <p id="said" role="status"></p>
+  </form>
+</main>
+
+<footer class="wrap">
+  <h2>可以交什么</h2>
+  <ul>
+    <li>自己写的回忆、答案和笔记，或者你有权分享的文件。考试还没结束的题目、老师说明不外传的材料、正式出版的教材不要交。</li>
+    <li>交之前去掉姓名、学号、手机号和成绩。投稿是公开的，会显示你的 GitHub 用户名。</li>
+    <li>文件由你上传到 GitHub，索引只放链接。想撤下自己的投稿，或者你是权利人，请在那个 Issue 里留言，也可以<a href="https://github.com/DANSHENG/dansheng-index/issues/new">新开一个</a>。</li>
+    <li>会用 Git 的话可以直接开 PR，见 <a href="https://github.com/DANSHENG/dansheng-index/blob/main/CONTRIBUTING.md">投稿说明</a>。</li>
+  </ul>
+</footer>
+</body>
+</html>

@@ -1,0 +1,66 @@
+name: 投稿
+description: 交考题回忆、试卷、笔记或者公开链接
+title: "[投稿] "
+labels: [投稿]
+body:
+  - type: markdown
+    attributes:
+      value: 在[投稿页](https://dansheng.github.io/dansheng-index/submit.html)填写更方便，会先查有没有重复。**这里的内容是公开的**，交之前去掉姓名、学号、手机号和成绩。
+  - type: input
+    id: course
+    attributes:
+      label: 课程
+      placeholder: 线性代数
+    validations:
+      required: true
+  - type: input
+    id: kind
+    attributes:
+      label: 类型
+      description: 试卷、答案、回忆题、模拟卷、片段、笔记、作业习题、实验、课件，选一个
+      placeholder: 回忆题
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: 年份和学期
+      description: 不知道就空着
+      placeholder: 2025 秋
+  - type: input
+    id: exam
+    attributes:
+      label: 考试
+      description: 期中或期末，不是考试就空着
+      placeholder: 期末
+  - type: input
+    id: teacher
+    attributes:
+      label: 教师
+  - type: input
+    id: link
+    attributes:
+      label: 公开链接
+      description: 资料已经在网上时填
+      placeholder: https://
+  - type: textarea
+    id: content
+    attributes:
+      label: 正文
+      description: 支持 Markdown 和 $公式$
+  - type: textarea
+    id: files
+    attributes:
+      label: 附件
+      description: 把文件拖进来，每个最大 25 MB
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 这是我写的，或者我有权分享；不是正式出版的教材，老师也没有说明不外传
+          required: true
+        - label: 考试已经结束，内容里没有别人的个人信息
+          required: true
+        - label: 同意在旦生的网页和 App 里展示，注明出处
+          required: true

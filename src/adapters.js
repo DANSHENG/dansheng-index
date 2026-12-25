@@ -505,12 +505,12 @@ async function collectHtml(source, client, options) {
   return { candidates: [...candidates.values()], discovered: [...discovered.values()], stats, nextState };
 }
 
-/** Links written down by hand in this repository, for a site that programs may not read. */
+/** Links kept in this repository: accepted submissions, and sites that programs may not read. */
 async function collectList(source) {
   if (!/^lists\/[\w-]+\.json$/.test(source.items || '')) throw new Error('items must name a file in lists/');
   const items = JSON.parse(await readFile(new URL(`../${source.items}`, import.meta.url), 'utf8'));
-  const candidates = items.map(({ title, course, url, type, teacher }) => ({
-    sourceId: source.id, title, courseRaw: course, pageUrl: url, materialType: type, teacherRaw: teacher, login: source.login,
+  const candidates = items.map(({ title, course, url, file, type, teacher }) => ({
+    sourceId: source.id, title, courseRaw: course, pageUrl: url, fileUrl: file, materialType: type, teacherRaw: teacher, login: source.login,
   }));
   return { candidates, discovered: [], stats: { candidateCount: candidates.length, warnings: [] } };
 }

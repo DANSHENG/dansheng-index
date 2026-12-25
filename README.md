@@ -4,6 +4,8 @@
 
 这里只有链接、分类和出处，**不存放任何文件**，也不转载。文件属于原作者，怎么用以来源的许可为准。课程、年份和类型按文件名自动整理，没有逐份核对。学生自己做的，和学校官方没有关系。
 
+**[投稿](https://dansheng.github.io/dansheng-index/submit.html)**：在网页上写考题回忆，交试卷、笔记或链接，见 [CONTRIBUTING.md](CONTRIBUTING.md)。投稿的文件由投稿人上传到本仓库的 Issue，索引里仍然只有链接。
+
 希望移除某个链接，或者发现分类有误，请开一个 [Issue](https://github.com/DANSHENG/dansheng-index/issues)。
 
 ## 数据文件
@@ -37,6 +39,8 @@
 
 可能增加新字段；含义要变时另开 `v2`，`v1` 保留。
 
+`v1/hashes.json` 是 `{ "文件的 git blob 指纹": "条目 id" }`，投稿页用它查重复。
+
 ## 更新
 
 GitHub Actions 每周重新读取一次 GitHub 上的来源，抽查一部分链接，提交数据并发布。学校网站、博客、复旦数学资源库和 Notion 题库不在 Actions 里读，需要时在本机更新。
@@ -48,7 +52,8 @@ npm ci
 npm test
 npm run update                      # 全部来源
 npm run update -- --source torsor   # 某个来源
-npm run update -- --github          # 只读 GitHub（Actions 用的）
+npm run update -- --github          # 只读 GitHub 和仓库里的清单（Actions 用的）
+npm run update -- --lists           # 只读仓库里的清单 lists/，不联网
 npm run verify -- --limit 60        # 检查一部分链接，不带 --limit 就是全部
 npm run build                       # 生成 dist/
 ```
@@ -83,7 +88,7 @@ ZIP 用 `"kind": "archive"`，`url` 写直链，`pageUrl` 写来源页。网页�
 
 只收公开、不用登录就能看的来源，日月光华 BBS 除外（见下）。来源写着「不得转载」的也可以收，因为这里只放链接；作者不希望被链接的不收。网页来源遵守 robots.txt，要写明 `allowedHosts` 和 `pathPrefixes`。别人从树洞转到公开网页上的内容可以收；树洞、旦课本身要登录，读不到，也不去绕过。
 
-日月光华课务版的帖子要登录才能看正文，所以条目标明「需登录日月光华」。它的 robots.txt 不允许程序抓取，因此用 `"kind": "list"`：条目手工整理在 `lists/` 的一个 JSON 文件里，每条写 `title`、`course`、`url`、`type`，可以加 `teacher`，来源里写 `items`（文件路径）和 `login`（网站名）。更新和检查链接时都不访问 BBS。清单只写课程、老师和链接，不抄题目，不写发帖人。
+日月光华课务版的帖子要登录才能看正文，所以条目标明「需登录日月光华」。它的 robots.txt 不允许程序抓取，因此用 `"kind": "list"`：条目手工整理在 `lists/` 的一个 JSON 文件里（格式见 [CONTRIBUTING.md](CONTRIBUTING.md)），来源里写 `items`（文件路径）和 `login`（网站名）。更新和检查链接时都不访问 BBS。清单只写课程、老师和链接，不抄题目，不写发帖人。
 
 ## 许可
 

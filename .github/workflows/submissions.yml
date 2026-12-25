@@ -1,0 +1,89 @@
+name: submissions
+
+on:
+  issues:
+    types: [opened, edited, reopened, labeled, unlabeled, deleted]
+
+permissions: {}
+
+jobs:
+  # Tells the author what is missing. The issue is read from the event file, never put in a command.
+  check:
+    if: contains(fromJSON('["opened","edited","reopened"]'), github.event.action) && contains(github.event.issue.labels.*.name, '投稿') && !contains(github.event.issue.labels.*.name, '收录')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: submission-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - id: check
+        run: node src/submission.js check
+      - run: gh issue comment "$NUMBER" --body-file .cache/comment.md --edit-last --create-if-none
+      - if: steps.check.outputs.ok == 'true'
+        run: gh issue edit "$NUMBER" --add-label 待审核 --remove-label 需要修改
+      - if: steps.check.outputs.ok != 'true'
+        run: gh issue edit "$NUMBER" --add-label 需要修改 --remove-label 待审核
+
+  # Only people with triage rights can set labels: 「收录」 puts it in the list, taking the label off removes it.
+  list:
+    if: (contains(fromJSON('["labeled","unlabeled"]'), github.event.action) && github.event.label.name == '收录' && contains(github.event.issue.labels.*.name, '投稿')) || (github.event.action == 'deleted' && contains(github.event.issue.labels.*.name, '收录'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      actions: write # 重新发布网页
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ github.event.issue.number }}
+      ACTION: ${{ github.event.action == 'labeled' && 'accept' || 'withdraw' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - id: list
+        run: node src/submission.js "$ACTION"
+      - if: env.ACTION == 'accept' && steps.list.outputs.ok != 'true'
+        run: |
+          gh issue comment "$NUMBER" --body-file .cache/comment.md --edit-last --create-if-none
+          exit 1
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for try in 1 2 3 4 5; do
+            git add lists/community.json
+            if git diff --cached --quiet; then exit 0; fi
+            node --test test/submission.test.js # 不合格的清单会让之后的发布都失败
+            git commit -m "投稿 #$NUMBER"
+            if git push origin HEAD:main; then exec gh workflow run pages.yml -f update=false; fi
+            # Somebody else pushed first: start again from what is there now.
+            sleep $((try * 3))
+            git fetch origin main
+            git reset --hard origin/main
+            node src/submission.js "$ACTION"
+          done
+          exit 1
+      - if: failure() && env.ACTION == 'accept'
+        run: gh issue edit "$NUMBER" --add-label 需要修改 --remove-label 收录,待审核
+      - if: env.ACTION == 'accept'
+        run: |
+          gh issue edit "$NUMBER" --remove-label 待审核,需要修改
+          gh issue close "$NUMBER" --comment '已收录，几分钟后可以在网页和 App 里看到。补充和讨论可以继续写在这里。'

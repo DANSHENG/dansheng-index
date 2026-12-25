@@ -67,6 +67,7 @@ function draw() {
     parts.push(el('ul', { className: 'exams' }, ...exams.slice(0, left).map(row)));
     left -= exams.length;
   }
+  if (course) parts.push(el('p', { className: 'empty' }, '有这门课的资料？', el('a', { href: `submit.html?course=${encodeURIComponent(course)}` }, '投稿')));
   if (found.length > shown) {
     parts.push(el('button', { type: 'button', className: 'more', onclick: () => { shown += PAGE; draw(); } }, `再显示一些（还有 ${found.length - shown} 份）`));
   }
@@ -97,7 +98,7 @@ $('filters').addEventListener('input', () => {
 $('back').addEventListener('click', () => go('./'));
 $('list').addEventListener('click', event => {
   const anchor = event.target.closest('a');
-  if (!anchor || anchor.target || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!anchor || anchor.target || anchor.pathname.endsWith('/submit.html') || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
   go(anchor.href);
 });
