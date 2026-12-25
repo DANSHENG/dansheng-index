@@ -93,10 +93,10 @@ test('archive byte, entry, decompression limits and CRC failures reject the arch
   await assert.rejects(collectArchive(source, clientFor(makeZip([{ name: '2025期末.pdf', data: 'x'.repeat(10000), deflate: true }])), { archiveLimits: { maxRatio: 2 } }), /ratio/);
 });
 
-test('numbered scan members are fragments, notes are notes and other files stay out', async () => {
+test('numbered scan members are fragments, notes and homework are what they say', async () => {
   const result = await collectArchive(source, clientFor(makeZip([{ name: '2025期末/1.png', data: 'fake-image' }, { name: 'notes.md', data: 'notes' }, { name: '作业.pdf', data: 'homework' }])));
   const records = result.candidates.map(normalizeCandidate).filter(Boolean);
-  assert.deepEqual(records.map(record => record.materialType), ['partial', 'notes']);
+  assert.deepEqual(records.map(record => record.materialType), ['partial', 'notes', 'homework']);
 });
 
 test('a large homework file does not hide the papers beside it', async () => {

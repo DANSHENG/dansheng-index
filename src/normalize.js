@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { NOTES, PAPER, QUESTIONS } from './words.js';
+import { MATERIAL_KINDS, NOTES, PAPER, QUESTIONS, TALK, materialOf } from './words.js';
 
 const teacherNames = new Map(Object.entries({
   '冯辉': 'fh', '杨帆': 'yf', '胡光喜': 'hgx', '陆明': 'lm',
@@ -19,7 +19,7 @@ const knownInitials = new Set((
 const courseAliases = new Map(Object.entries({
   '数分A': '数学分析A', '数分B': '数学分析B',
   '高数A': '高等数学A', '高数B': '高等数学B', '高数C': '高等数学C',
-  '高代': '高等代数', '线代': '线性代数', '复变': '复变函数', '概率论和数理统计': '概率论与数理统计',
+  '高代': '高等代数', '线代': '线性代数', '线形代数': '线性代数', '复变': '复变函数', '概率论和数理统计': '概率论与数理统计',
   '大物': '大学物理', '普化A上': '普通化学A上', '普化A下': '普通化学A下',
   '毛概': '毛泽东思想和中国特色社会主义理论体系概论', '毛泽东思想概论': '毛泽东思想和中国特色社会主义理论体系概论',
   '习概': '习近平新时代中国特色社会主义思想概论', '近代史纲要': '中国近现代史纲要', '马原': '马克思主义基本原理',
@@ -42,7 +42,7 @@ const unique = (values) => [...new Set(values)];
 export function normalizeCourse(value) {
   let name = plain(value)
     .replace(/^\d+[.\s、]+/, '')
-    .replace(/[-_\s]+(?:COMP|MATH|STAT|PHYS|CS|GEEC)\d{3,}(?:\.\d+)?(?:\b.*)?$/i, '')
+    .replace(/[-_\s]+(?:CS|[A-Z]{4})\d{3,}h?(?:\.\d+)?(?:\b.*)?$/i, '')
     .replace(/(?<![a-z])\s+|\s+(?![a-z])/gi, '') // 「Essay Writing」 keeps its space
     .replace(/\(([上下])\)/g, '$1')
     .replace(/^大物/, '大学物理')
@@ -77,28 +77,32 @@ function classify(candidate, title) {
   const parents = path.split(/[\\/]/).slice(0, -1).join('/');
   const examWord = new RegExp(`${PAPER}|midterm|final|\\bexams?\\b`, 'i');
   const parentExam = /([历往]年(?:试卷|真题|试题|考题|题|卷)|期[中末](?:试卷|试题)|(?:^|\/)(?:真题|试卷|试题|exams?)(?:\/|$))/i.test(parents);
-  const other = /(课件|教学大纲|课程介绍|成绩|情况分析|考试安排|考试要求|评分标准|作业|实验报告|\b(?:slides?|syllabus|homework|labs?|lecture|project|readme)\b)/i;
+  const about = /(教学大纲|课程介绍|成绩|情况分析|考试安排|考试要求|评分标准|\b(?:syllabus|readme)\b)/i;
+  const other = /(课件|作业|实验报告|\b(?:slides?|homework|labs?|lecture|project)\b)/i;
   const explicitQuestions = new RegExp(`${QUESTIONS}|回忆|样题|模拟卷|exam(?:ination)?\\s*(?:paper|questions?)`, 'i').test(title);
   if (/(考研|自主招生|高考|入学教育|入学测试|安全测试)/.test(title + ' ' + candidate.courseRaw)) return null;
   // Program input and output of a machine test, not its questions.
   if (/_(?:input|output)$/i.test(title)) return null;
   // The blank form that a paper has to follow.
   if (/样张/.test(title) && !/答案/.test(title)) return null;
-  if (hint === 'notes') return 'notes';
+  if (MATERIAL_KINDS.includes(hint)) return hint;
+  if (new RegExp(TALK, 'i').test(title) && !explicitQuestions) return null;
   if (!explicitQuestions) {
-    if (other.test(title) && !/笔记|复习|知识点|攻略/.test(title)) return null;
+    if (about.test(title) && !/笔记|复习|知识点|攻略|答案/.test(title)) return null;
+    if (other.test(title) && !/笔记|复习|知识点|攻略/.test(title)) return materialOf(title) ?? null;
     if (new RegExp(NOTES, 'i').test(title)) return 'notes';
+    if (/题库|习题|练习/.test(title) && !examWord.test(title) && !/模拟|样卷/.test(title)) return 'homework';
   }
   if (hint === 'partial' || /(第[一二三四五六七八九十百\d]+题|单题|部分试题)/.test(title)) return 'partial';
   // 解析几何, 解析数论 and 数值解法 are courses; 「无答案」 is a paper.
   const answer = /((?<![无無])答案|解答|题解|解析(?!几何|数论|函数)|(?<!数值)解法|(?<![a-z])(?:answers?|solutions?|ans|sol)(?![a-z]))/i.test(title);
   const combined = /((?:试卷|试题|真题|期中|期末|回忆版|卷)[与及和暨+&]+(?:参考)?答案|[含带附有](?:参考)?答案|with\s+(?:answers?|solutions?))/i.test(title);
   if (!combined && (hint === 'answer' || (answer && (examWord.test(title) || parentExam || /(?:19|20)\d{2}|[AB]\s*卷/i.test(title))))) return 'answer';
-  if (/(模拟(?!电子|电路|集成)|样卷|样题|mock|sample\s*(?:exam|paper|test)|practice\s*(?:exam|test))/i.test(title) || hint === 'mock') return 'mock';
+  if (/(模拟(?!电子|电路|集成)|样卷|样题|mock|sample\s*(?:exam|paper|test)|practice\s*(?:exam|test))/i.test(title) || /镜像卷/.test(parents) || hint === 'mock') return 'mock';
   if (/(回忆|recollection|recalled)/i.test(title) || hint === 'recollection') return 'recollection';
   if (examWord.test(title) || hint === 'exam') return 'exam';
   if (parentExam && /((?:19|20)\d{2}|[AB]卷|答案|解答)/i.test(title)) return answer ? 'answer' : 'exam';
-  return null;
+  return materialOf(title) ?? null;
 }
 
 function extractDate(title) {
@@ -114,8 +118,9 @@ function extractDate(title) {
   else if (/(夏|summer)/i.test(title)) result.semester = 'summer';
   const span = title.match(/((?:19|20)\d{2})\s*[-~—–至/]{1,2}\s*((?:19|20)?\d{2})(?!\d)/);
   const shortSpan = !span && title.match(/(?:^|[^\d])(\d{2})\s*[-~—–/]\s*(\d{2})\s*(?:学年|年|春|秋|夏|第[一二]|期中|期末)/);
-  if (span || shortSpan) {
-    const match = span || shortSpan;
+  const halfSpan = !span && !shortSpan && title.match(/(?<!\d)(\d{2})\s*[-~—–/]\s*(20\d{2})(?!\d)/); // 18-2019学年
+  if (span || shortSpan || (halfSpan && Number(halfSpan[2]) === 2001 + Number(halfSpan[1]))) {
+    const match = span || shortSpan || halfSpan;
     const start = match[1].length === 2 ? 2000 + Number(match[1]) : Number(match[1]);
     const end = match[2].length === 2 ? Math.floor(start / 100) * 100 + Number(match[2]) : Number(match[2]);
     if (end === start + 1) {
@@ -287,7 +292,8 @@ export function mergeRecords(input) {
   });
   return [...groups.values()].map((group) => {
     const ranked = [...group].sort((a, b) => {
-      const score = (r) => (r.course === '未确定课程' ? -10 : 0) + r.teacherNames.length * 3 + r.teacherInitials.length + Number(r.year !== null) + Number(r.examType !== 'unknown');
+      // The copy that says it is a paper knows more than the one that lies among homework.
+      const score = (r) => (r.course === '未确定课程' ? -10 : 0) + (MATERIAL_KINDS.includes(r.materialType) ? 0 : 6) + r.teacherNames.length * 3 + r.teacherInitials.length + Number(r.year !== null) + Number(r.examType !== 'unknown');
       return score(b) - score(a) || a.title.localeCompare(b.title, 'zh-CN') || a.id.localeCompare(b.id);
     });
     const best = ranked[0];

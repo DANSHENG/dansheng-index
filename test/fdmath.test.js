@@ -41,13 +41,16 @@ test('one unreadable course is a warning, all of them are a failure', async () =
   await assert.rejects(collectSource(source, client(courses, {})), /timeout/);
 });
 
-test('notes are one entry with their chapters', async () => {
+test('notes and exercises are one entry each with their chapters', async () => {
   const { candidates } = await collectSource(source, client([{ id: 'a', title: '代数拓扑' }], { a: [
     { id: 1, title: '讲义: 代数拓扑（某班）', parent_id: null, tex: '' },
     { id: 2, title: '第一讲笔记', parent_id: 1, tex: questions },
     { id: 3, title: 'Review of Bott', parent_id: null, tex: questions },
     { id: 4, title: '习题: 代数拓扑讲义', parent_id: null, tex: questions },
     { id: 5, title: '提纲: 代数拓扑', parent_id: null, tex: '待补' },
+    { id: 6, title: '作业 1', parent_id: 4, tex: questions },
   ] }));
-  assert.deepEqual(candidates.map(item => [item.title, item.materialHint]), [['讲义: 代数拓扑（某班）', 'notes'], ['Review of Bott', 'notes']]);
+  assert.deepEqual(candidates.map(item => [item.title, item.materialHint]), [
+    ['讲义: 代数拓扑（某班）', 'notes'], ['Review of Bott', 'notes'], ['习题: 代数拓扑讲义', 'homework'],
+  ]);
 });

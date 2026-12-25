@@ -1,9 +1,11 @@
 import test from 'node:test';
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { buildFeed } from '../src/publish.js';
 import { normalizeCandidate } from '../src/normalize.js';
+import { MATERIAL_KINDS } from '../src/words.js';
 import { onGithub } from '../src/cli.js';
-import { byYear, courses, details, find, fold } from '../site/search.js';
+import { KIND, courses, details, find, fold, inOrder } from '../site/search.js';
 
 const origin = (extra = {}) => ({ sourceId: 'a', pageUrl: 'https://example.org/p', fileUrl: 'https://example.org/2022.pdf', path: '2022.pdf', size: 2_500_000, access: { status: 'unchecked' }, ...extra });
 const record = (extra = {}) => ({ id: '1', title: '2022期末.pdf', course: '大学物理B上', year: 2022, academicYear: null, semester: null, examType: 'final', materialType: 'exam', teacherNames: [], teacherInitials: ['lxh'], evidence: [], origins: [origin()], ...extra });
@@ -44,9 +46,12 @@ test('search takes short names, teachers, years and filters', () => {
   assert.deepEqual(ids({ q: '线代 期末' }), []);
   assert.deepEqual(ids({ exam: 'final' }), ['1']);
   assert.deepEqual(ids({ year: '2022' }), ['1']);
-  assert.deepEqual([...exams].sort(byYear).map(exam => exam.id), ['1', '2']);
+  assert.deepEqual([...exams].sort(inOrder).map(exam => exam.id), ['1', '2']);
+  assert.deepEqual([{ kind: 'slides', title: 'a', year: 2025 }, { kind: 'notes', title: 'b' }, { kind: 'exam', title: 'c' }, { kind: 'answer', title: 'd', year: 2020 }].sort(inOrder).map(exam => exam.title), ['d', 'c', 'b', 'a']);
   assert.deepEqual(courses(exams), [['大学物理B上', 1], ['线性代数', 1]]);
   assert.equal(fold('大学物理Ｂ（上）'), fold('大学物理B上'));
+  assert.equal(details({ kind: 'homework', links: [{}] }), '作业习题');
+  assert.equal(details({ kind: 'exam', links: [{}] }), '年份不详 · 试卷');
 });
 
 test('program output and entrance tests are not exams; short course names are spelled out', () => {
@@ -68,4 +73,12 @@ test('the scheduled run reads GitHub only', () => {
   assert.equal(onGithub({ kind: 'pending', url: 'https://github.com/a' }), false);
   assert.equal(onGithub({ kind: 'fdmath', url: 'https://fdmathpage.com/' }), false);
   assert.equal(onGithub({ kind: 'notion', url: 'https://example.notion.site/a' }), false);
+});
+
+test('every kind has a label and a filter on the page', async () => {
+  const page = await readFile(new URL('../site/index.html', import.meta.url), 'utf8');
+  for (const kind of ['exam', 'answer', 'recollection', 'mock', 'partial', ...MATERIAL_KINDS]) {
+    assert.ok(KIND[kind], kind);
+    assert.ok(page.includes(`<option value="${kind}">`), kind);
+  }
 });

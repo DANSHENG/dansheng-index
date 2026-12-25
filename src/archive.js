@@ -1,12 +1,11 @@
 import yauzl from 'yauzl';
 import iconv from 'iconv-lite';
 import { createHash } from 'node:crypto';
-import { NOTES, PAPER } from './words.js';
+import { PAPER, materialOf } from './words.js';
 
 const DEFAULT_LIMITS = Object.freeze({ maxBytes: 50 * 1024 * 1024, maxEntries: 1000, maxEntryBytes: 20 * 1024 * 1024, maxTotalBytes: 100 * 1024 * 1024, maxRatio: 1000 });
 const FILE = /\.(?:pdf|docx?|pptx?|md|txt|png|jpe?g|webp)$/i;
 const EXAM = new RegExp(`${PAPER}|回忆|阶段检测|(?:^|[\\s_/.\\-])(?:exam|midterm|final|finals)(?:[\\s_/.\\-]|$)`, 'i');
-const NOTED = new RegExp(NOTES, 'i');
 
 const crcTable = Array.from({ length: 256 }, (_, value) => {
   for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ (value & 1 ? 0xedb88320 : 0);
@@ -111,10 +110,12 @@ export async function collectArchive(source, client, options = {}) {
           stats.skipped++; stats.warnings.push(`Skipped encrypted ZIP member: ${path}`);
         } else if (seenMembers.has(path)) {
           stats.skipped++; stats.warnings.push(`Skipped duplicate ZIP member name: ${path}`);
-        } else if (path.endsWith('/') || /\.(?:zip|rar|7z)$/i.test(path) || !FILE.test(path) || !(EXAM.test(`${source.label || ''}/${path}`) || NOTED.test(path)) || entry.uncompressedSize === 0) {
+        } else if (path.endsWith('/') || /\.(?:zip|rar|7z)$/i.test(path) || !FILE.test(path) || !(EXAM.test(`${source.label || ''}/${path}`) || materialOf(path)) || entry.uncompressedSize === 0
+          // A large homework scan must not hide the papers beside it.
+          || (entry.uncompressedSize > limits.maxEntryBytes && !EXAM.test(path))) {
           stats.skipped++;
         } else {
-          // Only what is unpacked is limited: a large homework scan must not hide the papers beside it.
+          // Only what is unpacked is limited.
           if (entry.uncompressedSize > limits.maxEntryBytes) throw new Error('ZIP member exceeds its uncompressed-byte limit');
           if (entry.uncompressedSize > Math.max(1, entry.compressedSize) * limits.maxRatio) throw new Error('ZIP member exceeds its compression-ratio limit');
           seenMembers.add(path);

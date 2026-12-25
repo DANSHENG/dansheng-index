@@ -11,9 +11,9 @@ const long = '第一题论述现代化理论，第二题比较两种制度的异
 test('exam files are kept, other files and names with a student number are not', () => {
   const found = rowMaterials([
     block('file', '2023期末.pdf'), block('file', '2023期末.pdf'), block('pdf', '期中真题.zip'),
-    block('file', '课件.pdf'), block('file', '2023期末 23300000000.pdf'), block('file', '2023期末.mp4'), block('file', '复习提纲.docx'),
+    block('file', '课件.pdf'), block('file', '期中习题课.pdf'), block('file', '通知.pdf'), block('file', '2023期末 23300000000.pdf'), block('file', '2023期末.mp4'), block('file', '复习提纲.docx'),
   ]);
-  assert.deepEqual(found.map(item => item.title), ['2023期末.pdf', '期中真题（压缩包）', '复习提纲.docx']);
+  assert.deepEqual(found.map(item => [item.title, item.hint]), [['2023期末.pdf', 'exam'], ['期中真题（压缩包）', 'exam'], ['课件.pdf', 'slides'], ['期中习题课.pdf', 'homework'], ['复习提纲.docx', 'notes']]);
 });
 
 test('remembered questions stand alone, short remarks beside a file do not', () => {
@@ -23,8 +23,8 @@ test('remembered questions stand alone, short remarks beside a file do not', () 
   assert.deepEqual(rowMaterials([block('image', '')]).map(item => [item.title, item.hint]), [['试卷照片', 'partial']]);
 });
 
-test('a page copied from a forum that needs an account is left out whole', () => {
-  assert.deepEqual(rowMaterials([block('text', '来自树洞'), block('text', long), block('file', '2023期末.pdf')]), []);
+test('what somebody copied from the forum to a public page is read like the rest', () => {
+  assert.deepEqual(rowMaterials([block('text', '来自树洞'), block('text', long), block('file', '2023期末.pdf')]).map(item => item.title), ['2023期末.pdf']);
 });
 
 test('a public database is read by row, and links lead to the block', async () => {

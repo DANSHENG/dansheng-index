@@ -1,9 +1,9 @@
 import { load } from 'cheerio';
-import { NOTES, PAPER } from './words.js';
+import { PAPER, materialOf } from './words.js';
 import { gitBlobSha } from './archive.js';
 import { collectFdmath } from './fdmath.js';
 import { collectNotion } from './notion.js';
-import { coursePath, findNotes, folderTitle } from './notes.js';
+import { coursePath, findMaterials, folderTitle } from './materials.js';
 
 const FILE_EXT = /\.(?:pdf|docx?|pptx?|png|jpe?g|webp|md|txt|html?)$/i;
 const EXAM_WORD = new RegExp(`${PAPER}|回忆|考试|阶段检测|样卷|模拟卷|(?:^|[\\s_/-])(?:exams?|mid[_-]?term|finals?)(?:[\\s_.(/-]|$)`, 'i');
@@ -11,7 +11,7 @@ const EXAM_WORD = new RegExp(`${PAPER}|回忆|考试|阶段检测|样卷|模拟�
 const SCAN_NAME = /^(?:(?:(?:page|scan|img)[-_ ]*)?\d+|(?:img|dsc|original|mmexport|微信图片|QQ图片)[-_ ]?\w*\d\w*|[\da-f]{28,40})\.(?:png|jpe?g|webp)$/i;
 const QQ_NAME = /^[\x21-\x60{|}~]{20,}\.(?:png|jpe?g)$/; // no lower-case letters
 const SUPPORT_WORD = /答案|解答|solution|answer/i;
-const GENERIC_DIR = /^(?:notes?|slides?|lectures?|resources?|materials?|figures?|images?|assets?|src|homework|exam_preparations|mid_?term|final|Markdown\s*源码临时目录|答案|解答|真题|试卷|期末试卷|历年期末试卷|考试|资料|课件|讲义|作业|复习|复习资料|参考资料|专业必修|专业选修|选修课|课程|courses|pdfs|计算机科学与技术)$/i;
+const GENERIC_DIR = /^(?:(?:labs?|projects?|pj|hw)[-_ ]?\d*|ppt|powerpoint|实验|项目|习题|其他|notes?|slides?|lectures?|resources?|materials?|figures?|images?|assets?|src|homework|exam_preparations|mid_?term|final|Markdown\s*源码临时目录|答案|解答|真题|试卷|期末试卷|历年期末试卷|考试|资料|课件|讲义|作业|复习|复习资料|参考资料|专业必修|专业选修|选修课|课程|courses|pdfs|计算机科学与技术|大[一二三四][上下]?(?:学期)?)$/i;
 
 function compact(value) {
   return String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -39,20 +39,31 @@ function courseFromTitle(title, fallback = '') {
   return known ? known[0] : fallback;
 }
 
+/** Which of the folders is named after the course; -1 if none is. */
+function courseIndex(repo, dirs) {
+  const key = repo.toLowerCase();
+  if (key === 'victkk/fdu-sharing') return dirs.length > 2 ? 2 : -1;
+  if (key === 'openfudan/fudan-coursera') {
+    if (dirs[0]?.startsWith('3.')) return dirs.length > 3 ? 3 : -1;
+    return dirs.length > 2 ? 2 : dirs.length - 1;
+  }
+  return dirs.findIndex((dir) => !GENERIC_DIR.test(dir) && !/^\d{4}(?:-|$)/.test(dir));
+}
+
 function githubCourse(repo, path) {
   const dirs = path.split('/').slice(0, -1);
   const key = repo.toLowerCase();
-  if (key === 'victkk/fdu-sharing') return dirs[2] || '';
   if (key === 'wgyhm/fdu-datastructureh') return '数据结构(H)';
   if (key === 'garyagasa/datastructure_2025fall') return '数据结构';
   if (key === 'hecfhb/fdu-course-advanced-mathematics-a-ii-26spring') return '高等数学A下';
-  if (key === 'openfudan/fudan-coursera') {
-    return dirs[0]?.startsWith('3.') ? dirs[3] || '' : dirs[2] || dirs[1] || '';
-  }
-  return (dirs.find((dir) => !GENERIC_DIR.test(dir) && !/^\d{4}(?:-|$)/.test(dir)) || '')
-    .replace(/^(?:COMP|MATH|STAT|PHYS|CS|GEEC)\d+(?:\.\d+)?[-_\s]+/i, '')
-    .replace(/[-_](?:COMP|MATH|STAT|CS)\d.*$/i, '');
+  if (/^(?:victkk\/fdu-sharing|openfudan\/fudan-coursera)$/.test(key)) return dirs[courseIndex(repo, dirs)] || '';
+  return (dirs[courseIndex(repo, dirs)] || '')
+    .replace(/^(?:[A-Z]{4}\d{5,6}h?|(?:COMP|MATH|STAT|PHYS|CS|GEEC)\d+)(?:\.\d+)?[-_\s]*/i, '')
+    .replace(/[-_](?:(?:COMP|MATH|STAT|CS)\d|[A-Z]{4}\d{5,6}).*$/i, '');
 }
+
+// Repositories of one course whose name is known here.
+const ONE_COURSE = /^(?:wgyhm\/fdu-datastructureh|garyagasa\/datastructure_2025fall|hecfhb\/fdu-course-advanced-mathematics-a-ii-26spring)$/i;
 
 /** What sources.json says about this repository: which paths to read, and the course of a path whose folders do not name it. */
 function pathRules(source) {
@@ -96,11 +107,15 @@ function scanGroups(tree, rules, source, repo, commit) {
   return { candidates, members };
 }
 
+// Git LFS keeps a note of a hundred-odd bytes in place of the file; the page on GitHub still opens it.
+const isPointer = entry => entry.size < 200 && /\.(?:pdf|docx?|pptx?|png|jpe?g|webp)$/i.test(entry.path);
+
 function isExamFile(entry) {
   if (entry.type !== 'blob' || !FILE_EXT.test(entry.path) || entry.size === 0) return false;
   const parts = entry.path.split('/');
   const basename = parts.at(-1);
   if (/^readme\./i.test(basename) || /(?:^|\/)(?:\.git|node_modules|\.github)(?:\/|$)/.test(entry.path)) return false;
+  if (/\.(?:png|jpe?g|webp)$/i.test(basename) && (parts.some(part => /^(?:figures?|images?|assets?|附件)$/i.test(part)) || (materialOf(basename) && !EXAM_WORD.test(basename)))) return false; // a drawing, or a picture of homework
   if (EXAM_WORD.test(basename)) return true;
   // Exam folders often contain numbered scan images; notes' generic figures are not exams.
   if (!EXAM_WORD.test(parts.slice(0, -1).join('/'))) return false;
@@ -186,34 +201,43 @@ async function collectGithub(source, client) {
   const rules = pathRules(source);
   const files = tree.filter(entry => rules.reads(entry.path));
   const scans = scanGroups(files, rules, source, repo, commit);
-  const notes = findNotes(files.filter(entry => !scans.members.has(entry.path)), source.notes);
+  const papers = source.exam && new RegExp(source.exam, 'i');
+  const oneCourse = Boolean(source.course) || ONE_COURSE.test(repo);
+  const courseOf = dirs => {
+    const named = dirs.findIndex((_, index) => rules.course(`${dirs.slice(0, index + 1).join('/')}/`));
+    const depth = oneCourse ? 0 : (named < 0 ? courseIndex(repo, dirs) : named) + 1;
+    const name = source.course || (depth && (rules.course(`${dirs.join('/')}/`) || dirs[depth - 1]));
+    return { depth, known: oneCourse || depth > 0, lab: /实验/.test(name || '') };
+  };
+  const materials = findMaterials(files.filter(entry => !scans.members.has(entry.path) && !papers?.test(entry.path)), { marks: source, courseOf });
   const fileCandidate = (entry, courseRaw) => ({
     sourceId: source.id,
     title: entry.path.split('/').at(-1),
     courseRaw: courseRaw || courseFromTitle(entry.path.split('/').at(-1)),
     pageUrl: `https://github.com/${repo}/blob/${commit}/${encodePath(entry.path)}`,
-    fileUrl: `https://raw.githubusercontent.com/${repo}/${commit}/${encodePath(entry.path)}`,
+    ...(isPointer(entry) ? {} : { fileUrl: `https://raw.githubusercontent.com/${repo}/${commit}/${encodePath(entry.path)}` }),
     path: entry.path,
     blobSha: entry.sha,
     commit,
     size: entry.size,
     context: entry.path,
   });
-  const candidates = files.filter(entry => isExamFile(entry) && !scans.members.has(entry.path) && !notes.members.has(entry.path))
-    .map(entry => fileCandidate(entry, rules.course(entry.path) || githubCourse(repo, entry.path)));
+  const candidates = files.filter(entry => (papers?.test(entry.path) ? entry.type === 'blob' && FILE_EXT.test(entry.path) : isExamFile(entry)) && !scans.members.has(entry.path) && !materials.members.has(entry.path))
+    .map(entry => ({ ...fileCandidate(entry, rules.course(entry.path) || githubCourse(repo, entry.path)), ...(papers?.test(entry.path) ? { materialHint: SUPPORT_WORD.test(entry.path) ? 'answer' : 'exam' } : {}) }));
   candidates.push(...scans.candidates);
-  for (const item of notes.found) {
-    const { entry, folder, count } = item;
-    const courseRaw = rules.course(entry ? entry.path : `${folder}/`) || githubCourse(repo, coursePath(item));
-    if (entry) candidates.push({ ...fileCandidate(entry, courseRaw), materialHint: 'notes' });
+  for (const item of materials.found) {
+    const { kind, entry, folder } = item;
+    const { depth } = courseOf((entry ? entry.path : `${folder}/x`).split('/').slice(0, -1));
+    const courseRaw = rules.course(entry ? entry.path : `${folder}/`) || githubCourse(repo, coursePath(item, depth));
+    if (entry) candidates.push({ ...fileCandidate(entry, courseRaw), materialHint: kind });
     else candidates.push({
-      sourceId: source.id, title: folderTitle(folder, count), courseRaw: courseRaw || courseFromTitle(folder), path: folder, context: folder,
+      sourceId: source.id, title: folderTitle(item, source.label), courseRaw: courseRaw || courseFromTitle(folder), path: folder || '.', context: folder,
       // The newest state of the folder. Git gives equal folders one identity, so copies merge.
-      pageUrl: `https://github.com/${repo}/tree/${branch}/${encodePath(folder)}`,
-      blobSha: tree.find(node => node.type === 'tree' && node.path === folder)?.sha, materialHint: 'notes',
+      pageUrl: folder ? `https://github.com/${repo}/tree/${branch}/${encodePath(folder)}` : `https://github.com/${repo}`,
+      blobSha: folder ? tree.find(node => node.type === 'tree' && node.path === folder)?.sha : treeSha, materialHint: kind,
     });
   }
-  stats.notes = notes.found.length;
+  stats.materials = materials.found.length;
   stats.scanGroups = scans.candidates.length;
   stats.scanPages = scans.members.size;
   let discovered = [];
@@ -241,9 +265,8 @@ function issueAttachments(body, issue, source, pageUrl) {
     let filename;
     try { filename = decodeURIComponent(parsed.pathname.split('/').at(-1)); } catch { filename = parsed.pathname.split('/').at(-1); }
     const label = compact(match[1]) || filename;
-    const noted = new RegExp(NOTES, 'i');
-    const title = EXAM_WORD.test(label) || noted.test(label) ? label : `${compact(issue.title)} ${label}`;
-    if (!EXAM_WORD.test(title) && !noted.test(title) && !/test paper|examination/i.test(title)) continue;
+    const title = EXAM_WORD.test(label) || materialOf(label) ? label : `${compact(issue.title)} ${label}`;
+    if (!EXAM_WORD.test(title) && !materialOf(title) && !/test paper|examination/i.test(title)) continue;
     const teacher = title.match(/[（(]([^（）()\d]{2,4})老师[）)]/)?.[1];
     found.set(fileUrl, {
       sourceId: source.id, title, courseRaw: source.course || courseFromTitle(title), pageUrl, fileUrl,
@@ -485,7 +508,7 @@ export async function collectSource(source, client, options = {}) {
   if (source.kind === 'pending') return { candidates: [], discovered: [], stats: { pending: true, reason: source.reason || 'Dynamic source awaiting a verified adapter.' } };
   // A site or repository that is one material as a whole.
   if (source.kind === 'page') return {
-    candidates: [{ sourceId: source.id, title: source.title || source.label, courseRaw: source.course, pageUrl: source.url, materialHint: 'notes' }],
+    candidates: [{ sourceId: source.id, title: source.title || source.label, courseRaw: source.course, pageUrl: source.url, materialHint: source.type || 'notes' }],
     discovered: [], stats: { candidateCount: 1, warnings: [] },
   };
   if (source.kind === 'fdmath') return collectFdmath(source, client);

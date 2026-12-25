@@ -1,7 +1,7 @@
 // Search and labels, without the page: also run by the tests.
 
 export const EXAM = { midterm: '期中', final: '期末' };
-export const KIND = { exam: '试卷', answer: '答案', recollection: '回忆题', mock: '模拟卷', partial: '片段', notes: '笔记' };
+export const KIND = { exam: '试卷', answer: '答案', recollection: '回忆题', mock: '模拟卷', partial: '片段', notes: '笔记', homework: '作业习题', lab: '实验', slides: '课件' };
 export const SEMESTER = { spring: '春', summer: '暑期', autumn: '秋' };
 
 /** Course names written differently: full-width letters, brackets, spaces. */
@@ -37,20 +37,23 @@ export function find(exams, { q = '', course = '', exam = '', kind = '', year = 
   });
 }
 
-/** `[course, count]`, most papers first. */
+/** `[course, count]`, most materials first. */
 export function courses(exams) {
   const counts = new Map();
   for (const { course } of exams) counts.set(course, (counts.get(course) || 0) + 1);
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'));
 }
 
-/** Newest first; undated ones last. */
-export function byYear(a, b) {
-  return (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title, 'zh-CN', { numeric: true });
+// Papers come before everything else a course left behind.
+const AFTER = ['notes', 'homework', 'lab', 'slides'];
+
+/** Papers first, then by kind; newest first, undated ones last. */
+export function inOrder(a, b) {
+  return AFTER.indexOf(a.kind) - AFTER.indexOf(b.kind) || (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title, 'zh-CN', { numeric: true });
 }
 
 export function details(exam) {
-  const when = exam.academicYear ? `${exam.academicYear} 学年` : exam.year ? `${exam.year} 年` : '年份不详';
+  const when = exam.academicYear ? `${exam.academicYear} 学年` : exam.year ? `${exam.year} 年` : AFTER.includes(exam.kind) ? '' : '年份不详'; // a folder of homework has no year to miss
   const teachers = exam.teachers || (exam.initials || []).map(value => value.toUpperCase());
   const { format, scans, size } = exam.links[0];
   const file = scans ? `扫描件 ${scans.length} 页` : format?.toUpperCase();
