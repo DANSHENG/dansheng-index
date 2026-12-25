@@ -18,6 +18,7 @@ test('the issue form asks for the fields that are read back, and names every kin
   const template = await read('.github/ISSUE_TEMPLATE/submit.yml');
   const asked = [...template.matchAll(/- type: (?:input|textarea)\n\s+id: (\w+)\n\s+attributes:\n\s+label: (.+)/g)].map(([, id, label]) => [id, label]);
   assert.deepEqual(asked, FIELDS);
+  assert.ok([...template.match(/^name: (.+)$/m)[1]].length >= 3, 'GitHub refuses a form with a shorter name');
   for (const label of Object.values(KIND)) assert.ok(template.includes(label), label);
 });
 
