@@ -16,6 +16,7 @@ export function parseArgs(args) {
     if (arg === '--offline') options.offline = true;
     else if (arg === '--no-verify') options.noVerify = true;
     else if (arg === '--github') options.github = true;
+    else if (arg === '--lists') options.lists = true;
     else if (['--source', '--limit', '--provider', '--max-queries', '--max-results', '--max-sources', '--course'].includes(arg)) {
       const value = args[++i];
       if (!value || value.startsWith('--')) throw new Error(`${arg} needs a value`);
@@ -63,8 +64,8 @@ export function supportedDiscovery(item, knownRepos) {
   return { id: `auto-${repo.replace(/[^\w-]/g, '-').toLowerCase()}`, label: item.title || repo, kind: 'github', repo, url: `https://github.com/${repo}`, discoveredFrom: item.fromUrl };
 }
 
-/** Sources read from GitHub alone: what the scheduled run may refresh. */
-export const onGithub = source => source.kind !== 'pending' && (Boolean(source.repo) || /^https:\/\/(?:raw\.githubusercontent|github)\.com\//.test(source.url || ''));
+/** Sources read from GitHub or from this repository: what the scheduled run may refresh. */
+export const onGithub = source => source.kind === 'list' || source.kind !== 'pending' && (Boolean(source.repo) || /^https:\/\/(?:raw\.githubusercontent|github)\.com\//.test(source.url || ''));
 
 async function saveDataset(root, dataset) {
   await atomicWrite(join(root, 'data/exams.json'), JSON.stringify(dataset, null, 2) + '\n');
@@ -76,6 +77,7 @@ export async function updateIndex({ root, options = {}, client, collector = coll
   const searchSources = await readJson(join(root, 'data/search-sources.json'), []);
   const sources = [...new Map([...baseSources, ...autoSources, ...searchSources].map(s => [s.id, s])).values()];
   if (options.github) options = { ...options, sourceIds: sources.filter(onGithub).map(s => s.id) };
+  if (options.lists) options = { ...options, sourceIds: sources.filter(s => s.kind === 'list').map(s => s.id) };
   if (options.sourceIds?.some(id => !sources.some(s => s.id === id))) throw new Error('Unknown --source ID; see sources.json or data/auto-sources.json');
   const previous = await readJson(join(root, 'data/exams.json'), { records: [], sourceStatuses: [] });
   const records = [], sourceStatuses = [], discovered = [];
@@ -223,7 +225,7 @@ export async function main(args = process.argv.slice(2)) {
   const options = parseArgs(args);
   if (!['crawl', 'discover', 'update', 'verify', 'build'].includes(options.command)) {
     if (!['help', '--help', '-h'].includes(options.command)) throw new Error(`Unknown command: ${options.command}`);
-    console.log('npm run crawl [-- --provider github|brave|none --max-queries 5 --max-sources 5 --limit 20]\nnpm run discover [-- --provider github|brave --course 微分流形]\nnpm run update [-- --source id,id | --github | --offline]\nnpm run verify [-- --source id,id --limit 60]\nnpm run build\nBrave requires BRAVE_SEARCH_API_KEY and uses that account plan. No LLM calls.');
+    console.log('npm run crawl [-- --provider github|brave|none --max-queries 5 --max-sources 5 --limit 20]\nnpm run discover [-- --provider github|brave --course 微分流形]\nnpm run update [-- --source id,id | --github | --lists | --offline]\nnpm run verify [-- --source id,id --limit 60]\nnpm run build\nBrave requires BRAVE_SEARCH_API_KEY and uses that account plan. No LLM calls.');
     return;
   }
   if (options.offline && !['update', 'discover', 'crawl'].includes(options.command)) throw new Error('--offline supports update, discover and crawl');

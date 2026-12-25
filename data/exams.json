@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T06:05:00.354Z",
+  "generatedAt": "2026-12-25T06:06:37.418Z",
   "records": [
     {
       "id": "1ca8fe734f8b59f00c1d",
@@ -200338,8 +200338,8 @@
       "kind": "list",
       "status": "ok",
       "count": 937,
-      "checkedAt": "2026-12-25T06:04:59.840Z",
-      "lastSuccessAt": "2026-12-25T06:04:59.840Z",
+      "checkedAt": "2026-12-25T06:06:36.954Z",
+      "lastSuccessAt": "2026-12-25T06:06:36.954Z",
       "stats": {
         "candidateCount": 937,
         "warnings": []
@@ -200487,6 +200487,21 @@
       "lastSuccessAt": "2026-12-25T03:54:39.250Z",
       "stats": {
         "candidateCount": 1,
+        "warnings": []
+      },
+      "retainedPrevious": false
+    },
+    {
+      "id": "community",
+      "label": "同学投稿",
+      "url": "https://github.com/DANSHENG/dansheng-index/issues?q=label%3A%E6%8A%95%E7%A8%BF+label%3A%E6%94%B6%E5%BD%95",
+      "kind": "list",
+      "status": "ok",
+      "count": 0,
+      "checkedAt": "2026-12-25T06:06:36.840Z",
+      "lastSuccessAt": "2026-12-25T06:06:36.840Z",
+      "stats": {
+        "candidateCount": 0,
         "warnings": []
       },
       "retainedPrevious": false
@@ -202081,6 +202096,21 @@
       "lastSuccessAt": "2026-12-25T03:54:39.238Z",
       "stats": {
         "candidateCount": 1,
+        "warnings": []
+      },
+      "retainedPrevious": false
+    },
+    {
+      "id": "links",
+      "label": "单条链接",
+      "url": "https://github.com/DANSHENG/dansheng-index/blob/main/lists/links.json",
+      "kind": "list",
+      "status": "ok",
+      "count": 0,
+      "checkedAt": "2026-12-25T06:06:36.955Z",
+      "lastSuccessAt": "2026-12-25T06:06:36.955Z",
+      "stats": {
+        "candidateCount": 0,
         "warnings": []
       },
       "retainedPrevious": false
@@ -204240,7 +204270,7 @@
     "records": 3855,
     "duplicatesCollapsed": 419,
     "courses": 816,
-    "added": 937,
+    "added": 0,
     "removed": 0,
     "sourceErrors": 0,
     "discovered": 231,

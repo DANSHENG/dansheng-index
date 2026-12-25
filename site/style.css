@@ -44,3 +44,34 @@ footer ul{padding-left:20px;margin-bottom:20px}
 details{margin-bottom:20px}summary{cursor:pointer;min-height:32px;align-content:center;width:max-content}
 #sources{columns:280px;column-gap:28px;margin:8px 0 0}
 @media (max-width:560px){.exams li{grid-template-columns:minmax(0,1fr)}.open{grid-column:1;grid-row:auto;margin-left:-10px}.row{gap:8px 12px}.row label{font-size:14px;gap:5px}select{padding:0 6px}}
+
+.links{display:flex;gap:20px}
+/* 投稿页 */
+textarea{font:inherit;color:inherit;width:100%;min-height:320px;padding:14px 16px;border:0;background:none;resize:vertical;display:block}
+textarea::placeholder{color:var(--mut);opacity:1}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.fields label,.block{display:grid;gap:6px;color:var(--mut);font-size:14px;align-content:start}
+.fields .wide{grid-column:1/-1}
+.fields input,.block input{min-height:44px;font-size:16px;color:var(--ink)}
+.fields select{min-height:44px;font-size:16px;background:var(--soft)}
+input[type=file]{padding:8px 12px;height:auto}
+.editor{border:1px solid var(--line);border-radius:12px;overflow:clip}
+.editor:focus-within{border-color:var(--focus)}
+.editor textarea:focus-visible{outline:0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;background:var(--soft)}
+.bar button{border-color:transparent;background:none;border-radius:8px;min-height:40px;padding:0 10px;font-size:14px;white-space:nowrap}
+.bar button:hover{background:var(--bg)}
+.bar button[aria-pressed=true]{background:var(--bg);border-color:var(--line)}
+.bar>span{padding-left:8px;font-size:14px}
+.tools{display:flex;overflow-x:auto;scrollbar-width:none}.tools[inert]{opacity:.4}
+.preview{min-height:320px;padding:14px 16px;overflow-wrap:anywhere}
+.preview>*{margin-block:0}.preview>*+*{margin-top:12px}
+.preview ul,.preview ol{padding-left:24px;margin-block:0}
+.preview pre,.preview code{font:14px/1.6 ui-monospace,Consolas,monospace;background:var(--soft);border-radius:6px}
+.preview code{padding:1px 5px}.preview pre{padding:10px 12px;overflow-x:auto}.preview pre code{padding:0}
+.preview .math{font-style:italic}
+.preview blockquote{margin-inline:0;padding-left:14px;border-left:3px solid var(--line);color:var(--mut)}
+.table{overflow-x:auto}table{border-collapse:collapse}th,td{border:1px solid var(--line);padding:6px 12px;text-align:left}
+.preview hr{border:0;border-top:1px solid var(--line)}
+.notes{padding-left:20px}.notes:empty{display:none}
+.main{background:var(--up);color:var(--bg);border-color:var(--up);font-weight:700}

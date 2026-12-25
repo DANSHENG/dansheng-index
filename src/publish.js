@@ -78,5 +78,9 @@ export async function buildSite(root, dataset) {
   await mkdir(dist, { recursive: true });
   await cp(join(root, 'site'), dist, { recursive: true });
   await atomicWrite(join(dist, 'v1/exams.json'), JSON.stringify(feed));
+  // Which files are here already, for the submission page.
+  const shown = new Set(feed.exams.map(exam => exam.id));
+  const hashes = Object.fromEntries(dataset.records.filter(r => shown.has(r.id)).flatMap(r => r.origins.filter(o => /^[\da-f]{40}$/.test(o.blobSha || '')).map(o => [o.blobSha, r.id])));
+  await atomicWrite(join(dist, 'v1/hashes.json'), JSON.stringify(hashes));
   return feed;
 }
