@@ -1,7 +1,7 @@
 // Search and labels, without the page: also run by the tests.
 
 export const EXAM = { midterm: '期中', final: '期末' };
-export const KIND = { exam: '试卷', answer: '答案', recollection: '回忆题', mock: '模拟卷', partial: '片段' };
+export const KIND = { exam: '试卷', answer: '答案', recollection: '回忆题', mock: '模拟卷', partial: '片段', notes: '笔记' };
 export const SEMESTER = { spring: '春', summer: '暑期', autumn: '秋' };
 
 /** Course names written differently: full-width letters, brackets, spaces. */

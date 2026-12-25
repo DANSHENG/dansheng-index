@@ -95,3 +95,25 @@ test('bounded binary downloads and cached missing robots rules work offline', as
   await client.assertAllowed('https://example.org/page');
   assert.equal((await client.getBytes('https://example.org/file')).toString(), '123456');
 });
+
+test('posted queries are cached by their content', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'fdu-http-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const client = new HttpClient({ cacheDir: dir, delayMs: 0, fetchImpl: async (url, options) => {
+    assert.equal(options.method, 'POST');
+    assert.equal(options.headers['Content-Type'], 'application/json');
+    return new Response(options.body);
+  } });
+  await client.postJson('https://example.org/api', { page: 1 });
+  await client.postJson('https://example.org/api', { page: 2 });
+  client.offline = true;
+  assert.deepEqual(await client.postJson('https://example.org/api', { page: 1 }), { page: 1 });
+});
+
+test('a page drawn by script is checked at the address that knows whether it exists', async () => {
+  const seen = [];
+  const origin = { pageUrl: 'https://example.org/#/doc/1', checkUrl: 'https://example.org/api/documents/1' };
+  const access = await verifyOrigin(origin, { request: async url => { seen.push(url); return new Response('', { status: 404 }); } });
+  assert.deepEqual(seen, [origin.checkUrl]);
+  assert.notEqual(access.status, 'accessible');
+});

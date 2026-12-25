@@ -13,7 +13,7 @@ function httpUrl(value) {
   } catch { return undefined; }
 }
 
-const FORMAT = /\.(pdf|docx?|md|txt|png|jpe?g|webp|html?)$/i;
+const FORMAT = /\.(pdf|docx?|pptx?|md|txt|png|jpe?g|webp|html?)$/i;
 
 function link(origin) {
   const page = httpUrl(origin.pageUrl);

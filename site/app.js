@@ -108,7 +108,7 @@ try {
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   feed = await response.json();
   const names = courses(feed.exams);
-  $('summary').textContent = `${feed.exams.length} 份网上公开的试卷、回忆题和答案，${names.length} 门课，都注明出处。`;
+  $('summary').textContent = `${feed.exams.length} 份网上公开的试卷、回忆题、答案和笔记，${names.length} 门课，都注明出处。`;
   $('year').append(...[...new Set(feed.exams.map(exam => exam.year).filter(Boolean))].sort((a, b) => b - a)
     .map(year => el('option', { value: String(year) }, String(year))));
   $('sources').append(...feed.sources.map(source => el('li', {}, link(source.name, source.url) ?? source.name)));

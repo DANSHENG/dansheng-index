@@ -34,7 +34,7 @@ export function parseArgs(args) {
   return options;
 }
 
-const accessUrl = o => o.archiveUrl || o.fileUrl || o.pageUrl;
+const accessUrl = o => o.archiveUrl || o.fileUrl || o.checkUrl || o.pageUrl;
 const originKey = o => `${o.sourceId}|${accessUrl(o)}|${o.archiveEntry || ''}|${o.blobSha || ''}|${o.assets?.map(a => a.blobSha || a.url).join(',') || ''}`;
 const collect = (source, client, options) => source.kind === 'archive' ? collectArchive(source, client, options) : collectSource(source, client, options);
 
