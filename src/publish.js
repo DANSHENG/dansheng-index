@@ -80,7 +80,7 @@ export async function buildSite(root, dataset) {
   await atomicWrite(join(dist, 'v1/exams.json'), JSON.stringify(feed));
   // Which files are here already, for the submission page.
   const shown = new Set(feed.exams.map(exam => exam.id));
-  const hashes = Object.fromEntries(dataset.records.filter(r => shown.has(r.id)).flatMap(r => r.origins.filter(o => /^[\da-f]{40}$/.test(o.blobSha || '')).map(o => [o.blobSha, r.id])));
+  const hashes = Object.fromEntries(dataset.records.filter(r => shown.has(r.id)).flatMap(r => r.origins.flatMap(o => [o.blobSha, ...(o.hashes || [])]).filter(sha => /^[\da-f]{40}$/.test(sha || '')).map(sha => [sha, r.id])));
   await atomicWrite(join(dist, 'v1/hashes.json'), JSON.stringify(hashes));
   return feed;
 }

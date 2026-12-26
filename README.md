@@ -90,6 +90,8 @@ ZIP 用 `"kind": "archive"`，`url` 写直链，`pageUrl` 写来源页。网页�
 
 日月光华课务版的帖子要登录才能看正文，所以条目标明「需登录日月光华」。它的 robots.txt 不允许程序抓取，因此用 `"kind": "list"`：条目手工整理在 `lists/` 的一个 JSON 文件里（格式见 [CONTRIBUTING.md](CONTRIBUTING.md)），来源里写 `items`（文件路径）和 `login`（网站名）。更新和检查链接时都不访问 BBS。清单只写课程、老师和链接，不抄题目，不写发帖人。
 
+旦生社区里审核通过的投稿用 `"kind": "square"`，`url` 写社区网页，`api` 写公开列表的地址（`https://…/v1/public/submissions`）。每次都读完整的列表，撤下的投稿随之消失；中途出错就保留上一次的结果。只取课程、类型、时间、教师和链接，不取正文和作者。社区还没有公网地址，所以 `sources.json` 里还没有这一项。
+
 ## 许可
 
 代码按 [GPL-3.0-or-later](LICENSE) 发布。这不改变所链接的文件各自的权利状态。

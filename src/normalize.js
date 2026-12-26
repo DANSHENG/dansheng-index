@@ -115,7 +115,7 @@ function extractDate(title) {
   const result = { academicYear: null, year: null, semester: null };
   if (/(第二学期|春|spring|semester\s*2)/i.test(title)) result.semester = 'spring';
   else if (/(第一学期|秋|autumn|fall|semester\s*1)/i.test(title)) result.semester = 'autumn';
-  else if (/(夏|summer)/i.test(title)) result.semester = 'summer';
+  else if (/(夏|暑期|summer)/i.test(title)) result.semester = 'summer';
   const span = title.match(/((?:19|20)\d{2})\s*[-~—–至/]{1,2}\s*((?:19|20)?\d{2})(?!\d)/);
   const shortSpan = !span && title.match(/(?:^|[^\d])(\d{2})\s*[-~—–/]\s*(\d{2})\s*(?:学年|年|春|秋|夏|第[一二]|期中|期末)/);
   const halfSpan = !span && !shortSpan && title.match(/(?<!\d)(\d{2})\s*[-~—–/]\s*(20\d{2})(?!\d)/); // 18-2019学年
@@ -246,6 +246,7 @@ export function normalizeCandidate(candidate) {
     size: Number.isFinite(candidate.size) ? candidate.size : null,
     access: { status: 'unchecked' },
     ...(candidate.login ? { login: candidate.login } : {}),
+    ...(candidate.hashes ? { hashes: candidate.hashes } : {}),
     ...(candidate.checkUrl ? { checkUrl: canonicalUrl(candidate.checkUrl) } : {}),
     ...(candidate.archiveUrl ? { archiveUrl: canonicalUrl(candidate.archiveUrl), archiveEntry: candidate.archiveEntry ?? null, contentSha256: candidate.contentSha256 ?? null, archiveStatus: candidate.archiveStatus ?? null } : {}),
     ...(candidate.assets ? { assets: candidate.assets.map(asset => ({ ...asset, url: canonicalUrl(asset.url) })).filter(asset => asset.url), mediaType: candidate.mediaType || 'scan_group' } : {}),

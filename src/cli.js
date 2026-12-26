@@ -64,8 +64,8 @@ export function supportedDiscovery(item, knownRepos) {
   return { id: `auto-${repo.replace(/[^\w-]/g, '-').toLowerCase()}`, label: item.title || repo, kind: 'github', repo, url: `https://github.com/${repo}`, discoveredFrom: item.fromUrl };
 }
 
-/** Sources read from GitHub or from this repository: what the scheduled run may refresh. */
-export const onGithub = source => source.kind === 'list' || source.kind !== 'pending' && (Boolean(source.repo) || /^https:\/\/(?:raw\.githubusercontent|github)\.com\//.test(source.url || ''));
+/** Sources read from GitHub, from this repository or from our own community: what the scheduled run may refresh. */
+export const onGithub = source => ['list', 'square'].includes(source.kind) || source.kind !== 'pending' && (Boolean(source.repo) || /^https:\/\/(?:raw\.githubusercontent|github)\.com\//.test(source.url || ''));
 
 async function saveDataset(root, dataset) {
   await atomicWrite(join(root, 'data/exams.json'), JSON.stringify(dataset, null, 2) + '\n');

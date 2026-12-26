@@ -4,6 +4,7 @@ import { PAPER, materialOf } from './words.js';
 import { gitBlobSha } from './archive.js';
 import { collectFdmath } from './fdmath.js';
 import { collectNotion } from './notion.js';
+import { collectSquare } from './square.js';
 import { coursePath, findMaterials, folderTitle } from './materials.js';
 
 const FILE_EXT = /\.(?:pdf|docx?|pptx?|png|jpe?g|webp|md|txt|html?)$/i;
@@ -523,6 +524,7 @@ export async function collectSource(source, client, options = {}) {
     discovered: [], stats: { candidateCount: 1, warnings: [] },
   };
   if (source.kind === 'list') return collectList(source);
+  if (source.kind === 'square') return collectSquare(source, client);
   if (source.kind === 'fdmath') return collectFdmath(source, client);
   if (source.kind === 'notion') return collectNotion(source, client);
   if (source.kind === 'github-issues') return collectGithubIssues(source, client);
